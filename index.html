@@ -42,9 +42,9 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .t.op{filter:grayscale(.55);opacity:.7}
 #hp{all:unset;box-sizing:border-box;margin-top:12px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--accent);color:#fff;font-weight:500;font-size:16px;cursor:pointer;transition:transform .1s}
 #hp:active{transform:scale(.98)}
-#hp{gap:10px;font-weight:600;animation:sos 2.2s ease-out infinite}
-#hp .sos{font-size:11px;font-weight:700;letter-spacing:.08em;background:#fff;color:var(--accent);border-radius:6px;padding:3px 6px}
-@keyframes sos{0%{box-shadow:0 0 0 0 rgba(194,65,45,.5)}60%,100%{box-shadow:0 0 0 10px rgba(194,65,45,0)}}
+#hp{gap:10px;font-weight:600;background:var(--bg);color:var(--accent);border:1.5px solid var(--accent);box-shadow:0 2px 0 rgba(194,65,45,.25);animation:sos 10s ease-out infinite}
+#hp .sos{font-size:11px;font-weight:700;letter-spacing:.08em;background:var(--accent);color:#fff;border-radius:6px;padding:3px 6px}
+@keyframes sos{0%{box-shadow:0 2px 0 rgba(194,65,45,.25),0 0 0 0 rgba(194,65,45,.5)}13%,100%{box-shadow:0 2px 0 rgba(194,65,45,.25),0 0 0 10px rgba(194,65,45,0)}}
 #ov{position:fixed;inset:0;background:rgba(28,27,26,.55);display:none;align-items:center;justify-content:center;z-index:4}
 .cap{position:relative;width:92px;height:92px}
 .cap div{position:absolute;left:0;width:92px;height:46px}
