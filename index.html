@@ -19,7 +19,7 @@
 html,body{margin:0;height:100%;background:var(--bg);overscroll-behavior:none}
 body{font-family:'Instrument Sans',-apple-system,system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#app{position:relative;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 12px);overflow:hidden;max-width:520px;margin:0 auto}
+#app{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 12px);overflow:hidden;max-width:520px;margin:0 auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
 h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:nowrap}
 .jk{all:unset;box-sizing:border-box;font-size:13px;font-weight:500;padding:0 12px;height:44px;display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:background .15s,transform .1s,opacity .2s}
@@ -160,7 +160,7 @@ svg.act.a-massage .b .head{animation:bob 1.1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){svg.art *{animation:none!important}}
 
 /* preloader: twaalf poesjes lopen over het scherm */
-#ball,.ball{position:fixed;left:0;top:0;width:22px;height:22px;z-index:3;pointer-events:none}.ball svg{display:block;width:100%;height:100%}
+#ball,.ball{position:fixed;left:0;top:0;width:22px;height:22px;z-index:0;pointer-events:none}.ball svg{display:block;width:100%;height:100%}
 #pl{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:hidden;transition:opacity .45s;cursor:pointer}
 #pl.done{opacity:0;pointer-events:none}
 #pl p{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);text-align:center;font-size:15px;color:var(--muted)}
