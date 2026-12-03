@@ -33,7 +33,7 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .nm{display:block;font-weight:500;font-size:14px;line-height:1.15}
 .pp{display:flex;gap:3px;align-items:center;margin-top:4px;font-size:11px;min-height:12px}
 .pp svg{width:12px;height:12px;overflow:visible}.pp path{fill:var(--accent)}.pp path.e{fill:none;stroke:var(--accent);stroke-width:2.5}
-.t.op{filter:grayscale(1);opacity:.4}
+.t.op{filter:grayscale(.55);opacity:.7}
 #hp{all:unset;box-sizing:border-box;margin-top:12px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--accent);color:#fff;font-weight:500;font-size:16px;cursor:pointer;transition:transform .1s}
 #hp:active{transform:scale(.98)}
 #ov{position:fixed;inset:0;background:rgba(28,27,26,.55);display:none;align-items:center;justify-content:center;z-index:4}
@@ -71,6 +71,75 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .err{color:#B42318;font-size:13px;margin-top:6px;min-height:16px}
 #toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);z-index:6;background:var(--ink);color:#fff;font-size:14px;padding:12px 14px;border-radius:12px;opacity:0;pointer-events:none;max-width:488px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.t,#sh,#hp,.jk{transition:none}}
+
+/* kattenanimaties: rust op tegels, actie in de pop-up */
+svg.art [class]{transform-box:fill-box}/* niet op elementen met een transform-attribuut, die verschuiven dan */
+svg.art .oa{display:none}svg.art.act .oa{display:inline}
+svg.art .body{transform-origin:50% 100%;animation:br 3.6s ease-in-out infinite var(--d)}
+svg.art .head,svg.art .cat2{animation:bob 3.6s ease-in-out infinite var(--d)}
+svg.art .tail{transform-origin:100% 100%;animation:tl 3s ease-in-out infinite var(--d)}
+svg.art .eyes.open,svg.art .eyes.up{transform-origin:50% 50%;animation:bl 5s infinite var(--d)}
+svg.art .fl,svg.art .stm,svg.art .zz{animation:fl 3s ease-in-out infinite}
+svg.art .tw,svg.art .sun{transform-origin:50% 50%;animation:tw 2.6s ease-in-out infinite}
+svg.art .sw{transform-origin:50% 100%;animation:sw 4s ease-in-out infinite var(--d)}
+svg.art .pc{animation:bob 2.4s ease-in-out infinite var(--d)}
+@keyframes br{50%{transform:scale(1.03,1.05)}}
+@keyframes bob{50%{transform:translateY(-1px)}}
+@keyframes tl{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes fl{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(-4px);opacity:.6}}
+@keyframes tw{50%{transform:scale(.75);opacity:.6}}
+@keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+/* acties */
+svg.act .hbig{transform-origin:50% 50%;animation:sq 1.4s ease-in-out infinite}
+svg.act.a-knuffel .hl{animation:inr 1.4s ease-in-out infinite}
+svg.act.a-knuffel .hr{animation:inl 1.4s ease-in-out infinite}
+svg.act.a-knuffel .head{transform-origin:50% 100%;animation:wob 1.4s ease-in-out infinite}
+svg.act.a-kruik .hl{animation:rub 1s ease-in-out infinite}
+svg.act.a-kruik .hr{animation:rub 1s ease-in-out infinite reverse}
+svg.act .mug{animation:sip 3.2s ease-in-out infinite}
+svg.act.a-thee .head{transform-origin:50% 100%;animation:tilt 3.2s ease-in-out infinite}
+svg.act .bar{animation:eat 2.6s ease-in-out infinite}
+svg.act.a-chocola .mouth,svg.act.a-snack .mouth{transform-origin:50% 0;animation:chew .4s ease-in-out infinite}
+svg.act .k{opacity:0;animation:pop 2.1s ease-in infinite}
+svg.act .k2{animation-delay:.7s}svg.act .k3{animation-delay:1.4s}
+svg.act .mp1{animation:press 1.1s ease-in-out infinite}
+svg.act .mp2{animation:press 1.1s ease-in-out infinite .55s}
+svg.act .scr{animation:tv 2.4s steps(1) infinite}
+svg.act .tufts{animation:scroll 1.6s linear infinite}
+svg.act.a-buiten .pl{animation:step .5s ease-in-out infinite}
+svg.act.a-buiten .pr{animation:step .5s ease-in-out infinite .25s}
+svg.act.a-buiten .body,svg.act.a-buiten .head{animation:bob .5s ease-in-out infinite}
+svg.act.a-bed .cat{transform:translateX(-12px)}
+svg.act .pill{animation:gulp 2.4s ease-in infinite}
+svg.act.a-supplement .head{transform-origin:50% 100%;animation:nod 2.4s ease-in-out infinite}
+svg.act.a-rust .pl,svg.act.a-rust .pr{display:none}
+svg.act.a-rust .cat,svg.act.a-rust .legs{animation:lev 4s ease-in-out infinite}
+svg.act .ring{transform-origin:50% 50%;animation:ring 4s ease-out infinite}
+svg.act .ring.r2{animation-delay:2s}
+svg.act .env{animation:post 3s ease-in-out infinite}
+svg.act .flag{transform-origin:0 50%;animation:wig 3s ease-in-out infinite}
+@keyframes sq{0%,100%{transform:scale(1)}50%{transform:scale(.88,.94)}}
+@keyframes inr{50%{transform:translateX(4px)}}
+@keyframes inl{50%{transform:translateX(-4px)}}
+@keyframes wob{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes rub{50%{transform:translateY(-6px)}}
+@keyframes sip{0%,25%,85%,100%{transform:none}45%,65%{transform:translate(-26px,-28px) rotate(-30deg)}}
+@keyframes tilt{0%,25%,85%,100%{transform:none}45%,65%{transform:rotate(-6deg)}}
+@keyframes eat{0%,20%,90%,100%{transform:none}40%,70%{transform:translate(-26px,-22px)}}
+@keyframes chew{50%{transform:scaleY(1.8)}}
+@keyframes pop{0%{opacity:1;transform:none}80%{opacity:1;transform:translate(-30px,-24px) scale(.7)}100%{opacity:0;transform:translate(-30px,-24px) scale(.5)}}
+@keyframes press{50%{transform:translateY(4px) scale(1.05,.9)}}
+@keyframes tv{0%{fill:#A9D8F5}33%{fill:#F9D56E}66%{fill:#F4A6B4}}
+@keyframes scroll{to{transform:translateX(-20px)}}
+@keyframes step{50%{transform:translateY(-3px)}}
+@keyframes gulp{0%{opacity:1;transform:none}70%{opacity:1;transform:translate(-32px,-12px) scale(.8)}85%,100%{opacity:0;transform:translate(-32px,-12px) scale(.5)}}
+@keyframes nod{0%,60%,100%{transform:none}75%{transform:rotate(3deg) translateY(1px)}}
+@keyframes lev{50%{transform:translateY(-6px)}}
+@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@keyframes post{0%,15%{transform:none;opacity:1}55%{transform:translate(9px,-65px) scale(.6);opacity:1}62%,100%{transform:translate(9px,-65px) scale(.6);opacity:0}}
+@keyframes wig{0%,55%,100%{transform:none}62%{transform:rotate(-30deg)}70%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){svg.art *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -91,57 +160,86 @@ const GIPHY_KEY = '';                            // eigen sleutel van developers
 const RESET_HOUR = 4;                            // de dag begint om 04:00
 // bg = achtergrondkleur van de kattentekening; de tekening zelf staat in ART hieronder
 const I = [
- {id:'knuffel', n:'Knuffel', m:0, bg:'#FBE3E8', tag:'hugging_face', gif:'cat hug', L:['Armen staan al open','Eentje van minstens tien tellen']},
- {id:'kruik', n:'Kruik', m:3, bg:'#FCE5D6', tag:'fire', gif:'cozy cat', L:['Waterkoker staat aan','Warme voetjes komen eraan']},
- {id:'thee', n:'Thee of koffie', m:3, bg:'#E3F1EA', tag:'tea', gif:'cat tea', ask:'choice', L:['Wordt gezet','Met een koekje erbij, misschien']},
- {id:'chocola', n:'Chocola', m:1, bg:'#F3E6DA', tag:'chocolate_bar', gif:'chocolate cute', L:['Het laatste stukje is voor jou','Chocola onderweg']},
- {id:'snack', n:'Snack', m:2, bg:'#FFF1CC', tag:'popcorn', gif:'cat snack', L:['Even in de kast kijken','Iets lekkers komt eraan']},
- {id:'massage', n:'Massage', m:1, bg:'#ECE6FA', tag:'raised_hands', gif:'cat massage', L:['Handen worden warm gewreven','Schouders of voetjes?']},
- {id:'kijken', n:'Samen kijken', m:1, bg:'#E2ECF8', tag:'tv', gif:'cat watching tv', L:['Bank, dekentje, afstandsbediening','Jij mag kiezen']},
- {id:'buiten', n:'Naar buiten', m:1, bg:'#E5F2DC', tag:'evergreen_tree', gif:'cat walk', L:['Jas aan, frisse lucht','Rondje om het blok?']},
- {id:'bed', n:'Kom naar bed', m:0, bg:'#E4E2F5', tag:'bed', gif:'sleepy cat', L:['Lampje uit, ik kom eraan','Nog even tandenpoetsen']},
- {id:'supplement', n:'Supplementen', m:0, bg:'#DFF2EE', tag:'pill', gif:'cat vitamins', ask:'opt', L:['Komt eraan, met een glas water']},
- {id:'rust', n:'Even rust', m:0, bg:'#E8F1E1', tag:'leaves', calm:true},
- {id:'zelf', n:'Zelf invullen', m:1, bg:'#F5EFE6', own:true, tag:'love_letter', gif:'cat love', ask:'req', L:['Wens is genoteerd']}
+ {id:'knuffel', coat:'ginger', n:'Knuffel', m:0, bg:'#FBE3E8', tag:'hugging_face', gif:'cat hug', L:['Armen staan al open','Eentje van minstens tien tellen']},
+ {id:'kruik', coat:'grey', n:'Kruik', m:3, bg:'#FCE5D6', tag:'fire', gif:'cozy cat', L:['Waterkoker staat aan','Warme voetjes komen eraan']},
+ {id:'thee', coat:'cream', n:'Thee of koffie', m:3, bg:'#E3F1EA', tag:'tea', gif:'cat tea', ask:'choice', L:['Wordt gezet','Met een koekje erbij, misschien']},
+ {id:'chocola', coat:'ginger', n:'Chocola', m:1, bg:'#F3E6DA', tag:'chocolate_bar', gif:'chocolate cute', L:['Het laatste stukje is voor jou','Chocola onderweg']},
+ {id:'snack', coat:'grey', n:'Snack', m:2, bg:'#FFF1CC', tag:'popcorn', gif:'cat snack', L:['Even in de kast kijken','Iets lekkers komt eraan']},
+ {id:'massage', coat:'cream', n:'Massage', m:1, bg:'#ECE6FA', tag:'raised_hands', gif:'cat massage', L:['Handen worden warm gewreven','Schouders of voetjes?']},
+ {id:'kijken', coat:'ginger', n:'Samen kijken', m:1, bg:'#E2ECF8', tag:'tv', gif:'cat watching tv', L:['Bank, dekentje, afstandsbediening','Jij mag kiezen']},
+ {id:'buiten', coat:'grey', n:'Naar buiten', m:1, bg:'#E5F2DC', tag:'evergreen_tree', gif:'cat walk', L:['Jas aan, frisse lucht','Rondje om het blok?']},
+ {id:'bed', coat:'cream', n:'Kom naar bed', m:0, bg:'#E4E2F5', tag:'bed', gif:'sleepy cat', L:['Lampje uit, ik kom eraan','Nog even tandenpoetsen']},
+ {id:'supplement', coat:'ginger', n:'Supplementen', m:0, bg:'#DFF2EE', tag:'pill', gif:'cat vitamins', ask:'opt', L:['Komt eraan, met een glas water']},
+ {id:'rust', coat:'grey', n:'Even rust', m:0, bg:'#E8F1E1', tag:'leaves', calm:true},
+ {id:'zelf', coat:'cream', n:'Zelf invullen', m:1, bg:'#F5EFE6', own:true, tag:'love_letter', gif:'cat love', ask:'req', L:['Wens is genoteerd']}
 ];
 /* ================================================= */
 
 // ---- kattentekeningen (SVG, viewBox 120x150; de kat zit in het midden, spullen rechts) ----
+// classes: .body .head .tail .eyes .paw = rust-animatie; .oa = alleen zichtbaar in de pop-up (actie)
 const O='#3A2E2A', PINK='#F4A6B4', RED='#E8604C';
 const COAT={ginger:'#F6B886',grey:'#CFCBD8',cream:'#F7E6CC'};
+const S2=`stroke="${O}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
 const heart=(x,y,s,f=RED)=>`<path transform="translate(${x} ${y}) scale(${s})" vector-effect="non-scaling-stroke" d="M0 5C-5-1-11 3-8 9L0 16 8 9C11 3 5-1 0 5Z" fill="${f}" stroke="${O}" stroke-width="2"/>`;
 const EYES={
   open:`<circle cx="51" cy="55" r="3.2" fill="${O}"/><circle cx="69" cy="55" r="3.2" fill="${O}"/><circle cx="52.2" cy="53.8" r="1.1" fill="#fff"/><circle cx="70.2" cy="53.8" r="1.1" fill="#fff"/>`,
   up:`<circle cx="52" cy="53" r="3.2" fill="${O}"/><circle cx="70" cy="53" r="3.2" fill="${O}"/><circle cx="53" cy="52" r="1.1" fill="#fff"/><circle cx="71" cy="52" r="1.1" fill="#fff"/>`,
   happy:`<path d="M47 57q4-5 8 0M65 57q4-5 8 0" fill="none"/>`,
   sleep:`<path d="M47 55q4 4 8 0M65 55q4 4 8 0" fill="none"/>`};
-function cat(coat,eyes='open',paws=true){const f=COAT[coat];return `<g stroke="${O}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+function cat(coat,eyes='open',paws=true){const f=COAT[coat];return `<g class="cat" ${S2}>
  <ellipse cx="60" cy="111" rx="34" ry="4" fill="#000" opacity=".06" stroke="none"/>
- <path d="M38 98C18 96 16 74 27 70" fill="none" stroke-width="9"/><path d="M38 98C18 96 16 74 27 70" fill="none" stroke="${f}" stroke-width="4.6"/>
- <ellipse cx="60" cy="90" rx="25" ry="20" fill="${f}"/><ellipse cx="60" cy="95" rx="12" ry="10" fill="#fff" opacity=".55" stroke="none"/>
- <path d="M39 50 41 28 56 40Z" fill="${f}"/><path d="M81 50 79 28 64 40Z" fill="${f}"/>
+ <g class="tail"><path d="M38 98C18 96 16 74 27 70" fill="none" stroke-width="9"/><path d="M38 98C18 96 16 74 27 70" fill="none" stroke="${f}" stroke-width="4.6"/></g>
+ <g class="body"><ellipse cx="60" cy="90" rx="25" ry="20" fill="${f}"/><ellipse cx="60" cy="95" rx="12" ry="10" fill="#fff" opacity=".55" stroke="none"/></g>
+ <g class="head"><path d="M39 50 41 28 56 40Z" fill="${f}"/><path d="M81 50 79 28 64 40Z" fill="${f}"/>
  <path d="M43 44 44 33 51 39Z" fill="${PINK}" stroke="none"/><path d="M77 44 76 33 69 39Z" fill="${PINK}" stroke="none"/>
  <ellipse cx="60" cy="56" rx="25" ry="20" fill="${f}"/>
- ${EYES[eyes]}
- <path d="M58 61h4l-2 2.6z" fill="#E77F8F" stroke="none"/><path d="M60 63.6q-2.5 3-5 1M60 63.6q2.5 3 5 1" fill="none" stroke-width="1.6"/>
- <ellipse cx="45" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/><ellipse cx="75" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/>
- ${paws?`<ellipse cx="51" cy="108" rx="6" ry="4" fill="${f}"/><ellipse cx="69" cy="108" rx="6" ry="4" fill="${f}"/>`:''}</g>`}
-const S2=`stroke="${O}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
-const ART={
- knuffel:cat('ginger','happy',false)+heart(60,82,1.7)+`<g ${S2}><ellipse cx="47" cy="100" rx="6" ry="4.5" fill="${COAT.ginger}"/><ellipse cx="73" cy="100" rx="6" ry="4.5" fill="${COAT.ginger}"/></g>`+heart(26,22,.7,PINK)+heart(96,16,.55,PINK),
- kruik:cat('grey','happy',false)+`<g ${S2}><rect x="55" y="78" width="10" height="9" rx="2" fill="#fff"/><rect x="43" y="85" width="34" height="26" rx="9" fill="${RED}"/><path d="M50 94q5-3 10 0t10 0M50 102q5-3 10 0t10 0" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="45" cy="100" rx="6" ry="4.5" fill="${COAT.grey}"/><ellipse cx="75" cy="100" rx="6" ry="4.5" fill="${COAT.grey}"/></g>`,
- thee:cat('cream','happy')+`<g ${S2}><rect x="80" y="90" width="22" height="20" rx="4" fill="#fff"/><path d="M102 94q7 0 7 6t-7 6" fill="none"/><path d="M80 96h22" stroke="#9BC7B0" stroke-width="3"/><path d="M86 85q-3-5 0-10M95 85q-3-5 0-10" fill="none" stroke="#9AA5A0" stroke-width="1.8"/></g>`,
- chocola:cat('ginger','open')+`<g ${S2} transform="translate(83 78) rotate(12)"><rect width="22" height="32" rx="2" fill="#7B4A2E"/><path d="M0 9h22M11 0v16" stroke="#4E2C1A"/><rect y="16" width="22" height="16" rx="1" fill="${RED}"/></g>`,
- snack:cat('grey','open')+`<g ${S2}><circle cx="84" cy="88" r="4.5" fill="#FFF3C4"/><circle cx="91" cy="84" r="4.5" fill="#FFF3C4"/><circle cx="98" cy="86" r="4.5" fill="#FFF3C4"/><circle cx="103" cy="90" r="4" fill="#FFF3C4"/><path d="M80 90h26l-4 22H84Z" fill="#fff"/><path d="M87 91l1 20M93 91v20M99 91l-1 20" stroke="${RED}" stroke-width="3"/></g>`,
- massage:cat('cream','happy')+`<g ${S2}><ellipse cx="39" cy="72" rx="9" ry="6.5" fill="${COAT.grey}"/><ellipse cx="81" cy="72" rx="9" ry="6.5" fill="${COAT.grey}"/><circle cx="36" cy="70" r="1.6" fill="${PINK}" stroke="none"/><circle cx="41" cy="69" r="1.6" fill="${PINK}" stroke="none"/><circle cx="79" cy="69" r="1.6" fill="${PINK}" stroke="none"/><circle cx="84" cy="70" r="1.6" fill="${PINK}" stroke="none"/><path d="M98 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM22 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#F9D56E"/></g>`,
- kijken:cat('ginger','up')+`<g ${S2}><path d="M92 18l-4-7M102 18l4-7" fill="none"/><rect x="82" y="18" width="30" height="22" rx="3" fill="#4A5A6E"/><rect x="85.5" y="21.5" width="23" height="15" rx="1.5" fill="#A9D8F5"/><rect x="72" y="97" width="7" height="13" rx="2" fill="${O}"/></g>`+heart(97,24,.45),
- buiten:`<rect y="104" width="120" height="46" fill="#CFE5B8"/>`+cat('grey','happy')+`<g ${S2}><circle cx="99" cy="24" r="9" fill="#F9D56E"/><path d="M42 73q18 9 36 0" fill="none" stroke="${RED}" stroke-width="6"/><path d="M72 75l4 12" stroke="${RED}" stroke-width="5"/><circle cx="20" cy="30" r="11" fill="#8FC27A"/><path d="M20 41v12" stroke-width="3"/></g>`,
- bed:`<ellipse cx="60" cy="62" rx="44" ry="16" fill="#fff" stroke="${O}" stroke-width="2.2"/>`+cat('cream','sleep',false)+`<g ${S2}><path d="M26 86Q60 74 94 86L98 112H22Z" fill="#A9B8E8"/><circle cx="44" cy="96" r="1.8" fill="#fff" stroke="none"/><circle cx="60" cy="100" r="1.8" fill="#fff" stroke="none"/><circle cx="76" cy="95" r="1.8" fill="#fff" stroke="none"/><path d="M25 18a10 10 0 1 0 9 14 8 8 0 1 1-9-14z" fill="#F9D56E"/></g><text x="88" y="34" font-size="13" font-family="sans-serif" font-weight="700" fill="${O}">z</text><text x="98" y="22" font-size="10" font-family="sans-serif" font-weight="700" fill="${O}">z</text>`,
- supplement:cat('ginger','open')+`<g ${S2}><rect x="82" y="86" width="18" height="24" rx="3" fill="#F2A65A"/><rect x="80" y="80" width="22" height="7" rx="2" fill="#fff"/><rect x="85" y="94" width="12" height="9" rx="1" fill="#fff"/><rect x="103" y="104" width="10" height="5" rx="2.5" fill="#fff" transform="rotate(-25 108 106)"/></g>`,
- rust:cat('grey','sleep')+`<g ${S2}><ellipse cx="88" cy="84" rx="4" ry="9" fill="#8FC27A" transform="rotate(-25 88 84)"/><ellipse cx="99" cy="83" rx="4" ry="9" fill="#8FC27A" transform="rotate(25 99 83)"/><ellipse cx="93.5" cy="78" rx="4" ry="10" fill="#A6D18F"/><path d="M84 94h20l-3 16H87Z" fill="#D98B5F"/><path d="M20 28q4-4 8 0t8 0M86 30q4-4 8 0t8 0" fill="none" stroke="#9AA5A0" stroke-width="1.8"/></g>`,
- zelf:cat('cream','open')+`<g ${S2}><rect x="80" y="90" width="27" height="19" rx="2" fill="#fff"/><path d="M80 90l13.5 10L107 90" fill="none"/></g>`+heart(93.5,96,.45)
+ <g class="eyes ${eyes}">${EYES[eyes]}</g>
+ <path d="M58 61h4l-2 2.6z" fill="#E77F8F" stroke="none"/><path class="mouth" d="M60 63.6q-2.5 3-5 1M60 63.6q2.5 3 5 1" fill="none" stroke-width="1.6"/>
+ <ellipse cx="45" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/><ellipse cx="75" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/></g>
+ ${paws?`<ellipse class="paw pl" cx="51" cy="108" rx="6" ry="4" fill="${f}"/><ellipse class="paw pr" cx="69" cy="108" rx="6" ry="4" fill="${f}"/>`:''}</g>`}
+// opgerold slapende kat, voor kaartjes die op zijn voor vandaag
+function sleepCat(coat){const f=COAT[coat];return `<g class="cat" ${S2}>
+ <ellipse cx="62" cy="112" rx="42" ry="4" fill="#000" opacity=".06" stroke="none"/>
+ <g class="body"><ellipse cx="68" cy="99" rx="34" ry="13" fill="${f}"/></g>
+ <g class="tail"><path d="M100 100C110 106 100 115 80 112" fill="none" stroke-width="9"/><path d="M100 100C110 106 100 115 80 112" fill="none" stroke="${f}" stroke-width="4.6"/></g>
+ <g class="head"><path d="M29 86 31 69 42 79Z" fill="${f}"/><path d="M55 84 54 67 44 77Z" fill="${f}"/>
+ <ellipse cx="42" cy="92" rx="18" ry="15" fill="${f}"/>
+ <path d="M33 92q3 3 6 0M45 92q3 3 6 0" fill="none"/><path d="M40.5 96h3l-1.5 2z" fill="#E77F8F" stroke="none"/>
+ <ellipse cx="32" cy="97" rx="3" ry="1.8" fill="${PINK}" opacity=".7" stroke="none"/><ellipse cx="52" cy="97" rx="3" ry="1.8" fill="${PINK}" opacity=".7" stroke="none"/></g>
+ <ellipse cx="58" cy="109" rx="6" ry="3.5" fill="${f}"/></g>
+ <g class="zz" font-family="sans-serif" font-weight="700" fill="${O}"><text x="58" y="74" font-size="12">z</text><text x="68" y="64" font-size="9">z</text></g>`}
+const dots=(step,r,op)=>{let s='';for(let x=-24;x<150;x+=step)for(let y=-12;y<150;y+=step)s+=`<circle cx="${x}" cy="${y}" r="${r}"/>`;return `<g fill="#fff" opacity="${op}">${s}</g>`};
+const cloud=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="5.5"/><ellipse cx="${x+7}" cy="${y-4}" rx="8" ry="6"/>`;
+const plus=(x,y)=>`<path d="M${x-4} ${y}h8M${x} ${y-4}v8"/>`;
+const DECO={
+ knuffel:`<g fill="#fff" opacity=".6">${[[12,96],[104,100],[8,56],[110,58]].map(([x,y])=>`<path transform="translate(${x} ${y}) scale(.45)" d="M0 5C-5-1-11 3-8 9L0 16 8 9C11 3 5-1 0 5Z"/>`).join('')}</g>`,
+ kruik:`<g fill="#fff" opacity=".3"><circle cx="60" cy="72" r="56"/><circle cx="60" cy="72" r="38"/></g>`,
+ thee:`<g fill="none" stroke="#fff" stroke-width="3" opacity=".75"><rect x="-8" y="10" width="40" height="38" rx="3"/><path d="M12 10v38M-8 29h40"/></g><rect x="-40" y="111" width="200" height="40" fill="#fff" opacity=".35"/>`,
+ chocola:dots(14,1.4,.55),
+ snack:`<g fill="#fff" opacity=".3">${[-28,-4,20,44,68,92,116,140].map(x=>`<rect x="${x}" y="-20" width="12" height="180"/>`).join('')}</g>`,
+ massage:`<g fill="#fff" opacity=".6">${cloud(10,98)}${cloud(100,76)}</g>`,
+ kijken:`<g opacity=".55"><rect x="-40" y="70" width="200" height="42" fill="#C7D7EF"/><rect x="-40" y="62" width="200" height="14" rx="7" fill="#B4C8E6"/></g>`,
+ buiten:`<g fill="#fff" opacity=".8">${cloud(52,18)}</g>`,
+ bed:`<g fill="#fff" opacity=".85">${[[8,50],[22,12],[48,8],[70,14],[112,50],[106,74],[-4,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3"/>`).join('')}</g>`,
+ supplement:`<g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7">${plus(14,24)}${plus(108,58)}${plus(16,66)}${plus(30,8)}</g><path d="M-40 112h200" stroke="#fff" stroke-width="5" opacity=".6"/>`,
+ rust:`<g fill="none" stroke="#fff" stroke-width="2" opacity=".6"><circle cx="60" cy="66" r="42"/><circle cx="60" cy="66" r="58"/></g>`,
+ zelf:dots(18,1.2,.6)
 };
-const art=t=>`<svg class="art" viewBox="0 8 120 108" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ART[t.id]}</svg>`;
+const ART={
+ knuffel:cat('ginger','happy',false)+`<g class="hbig">${heart(60,82,1.7)}</g><g ${S2}><ellipse class="hl" cx="47" cy="100" rx="6" ry="4.5" fill="${COAT.ginger}"/><ellipse class="hr" cx="73" cy="100" rx="6" ry="4.5" fill="${COAT.ginger}"/></g><g class="fl">${heart(26,22,.7,PINK)}</g><g class="fl" style="animation-delay:-1.5s">${heart(96,16,.55,PINK)}</g>`,
+ kruik:cat('grey','happy',false)+`<g ${S2}><rect x="55" y="78" width="10" height="9" rx="2" fill="#fff"/><rect x="43" y="85" width="34" height="26" rx="9" fill="${RED}"/><path d="M50 94q5-3 10 0t10 0M50 102q5-3 10 0t10 0" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse class="hl" cx="45" cy="100" rx="6" ry="4.5" fill="${COAT.grey}"/><ellipse class="hr" cx="75" cy="100" rx="6" ry="4.5" fill="${COAT.grey}"/></g>`,
+ thee:cat('cream','happy')+`<g class="mug" ${S2}><rect x="80" y="90" width="22" height="20" rx="4" fill="#fff"/><path d="M102 94q7 0 7 6t-7 6" fill="none"/><path d="M80 96h22" stroke="#9BC7B0" stroke-width="3"/><g class="stm"><path d="M86 85q-3-5 0-10M95 85q-3-5 0-10" fill="none" stroke="#9AA5A0" stroke-width="1.8"/></g></g>`,
+ chocola:cat('ginger','open')+`<g class="bar"><g ${S2} transform="translate(83 78) rotate(12)"><rect width="22" height="32" rx="2" fill="#7B4A2E"/><path d="M0 9h22M11 0v16" stroke="#4E2C1A"/><rect y="16" width="22" height="16" rx="1" fill="${RED}"/></g></g>`,
+ snack:cat('grey','open')+`<g ${S2}><g class="pc"><circle cx="84" cy="88" r="4.5" fill="#FFF3C4"/><circle cx="91" cy="84" r="4.5" fill="#FFF3C4"/><circle cx="98" cy="86" r="4.5" fill="#FFF3C4"/><circle cx="103" cy="90" r="4" fill="#FFF3C4"/></g><path d="M80 90h26l-4 22H84Z" fill="#fff"/><path d="M87 91l1 20M93 91v20M99 91l-1 20" stroke="${RED}" stroke-width="3"/></g><g class="oa" ${S2}><circle class="k k1" cx="91" cy="82" r="3.6" fill="#FFF3C4"/><circle class="k k2" cx="96" cy="84" r="3.6" fill="#FFF3C4"/><circle class="k k3" cx="87" cy="85" r="3.6" fill="#FFF3C4"/></g>`,
+ massage:cat('cream','happy')+`<g ${S2}><g class="mp1"><ellipse cx="39" cy="72" rx="9" ry="6.5" fill="${COAT.grey}"/><circle cx="36" cy="70" r="1.6" fill="${PINK}" stroke="none"/><circle cx="41" cy="69" r="1.6" fill="${PINK}" stroke="none"/></g><g class="mp2"><ellipse cx="81" cy="72" rx="9" ry="6.5" fill="${COAT.grey}"/><circle cx="79" cy="69" r="1.6" fill="${PINK}" stroke="none"/><circle cx="84" cy="70" r="1.6" fill="${PINK}" stroke="none"/></g><path class="tw" d="M98 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F9D56E"/><path class="tw" style="animation-delay:-1.3s" d="M22 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#F9D56E"/></g>`,
+ kijken:cat('ginger','up')+`<g ${S2}><path d="M92 18l-4-7M102 18l4-7" fill="none"/><rect x="82" y="18" width="30" height="22" rx="3" fill="#4A5A6E"/><rect class="scr" x="85.5" y="21.5" width="23" height="15" rx="1.5" fill="#A9D8F5"/><rect x="72" y="97" width="7" height="13" rx="2" fill="${O}"/></g>`+heart(97,24,.45),
+ buiten:`<rect x="-40" y="104" width="200" height="50" fill="#CFE5B8"/><g class="tufts" fill="none" stroke="#9CC27F" stroke-width="2" stroke-linecap="round">${Array.from({length:12},(_,k)=>`<path d="M${-30+k*20} 116l2-5 2 5"/>`).join('')}</g>`+cat('grey','happy')+`<g ${S2}><circle class="sun" cx="99" cy="24" r="9" fill="#F9D56E"/><path d="M42 73q18 9 36 0" fill="none" stroke="${RED}" stroke-width="6"/><path d="M72 75l4 12" stroke="${RED}" stroke-width="5"/><g class="sw"><circle cx="20" cy="30" r="11" fill="#8FC27A"/><path d="M20 41v12" stroke-width="3"/></g></g>`,
+ bed:`<ellipse cx="60" cy="62" rx="44" ry="16" fill="#fff" stroke="${O}" stroke-width="2.2"/>`+cat('cream','sleep',false)+`<g class="oa cat2" ${S2}><path d="M74 69 76 58 83 64Z" fill="${COAT.grey}"/><path d="M98 69 96 58 89 64Z" fill="${COAT.grey}"/><ellipse cx="86" cy="73" rx="14" ry="11" fill="${COAT.grey}"/><path d="M79 73q3 3 6 0M88 73q3 3 6 0" fill="none"/><ellipse cx="78" cy="77" rx="2.6" ry="1.6" fill="${PINK}" opacity=".7" stroke="none"/><ellipse cx="94" cy="77" rx="2.6" ry="1.6" fill="${PINK}" opacity=".7" stroke="none"/></g><g ${S2}><path d="M22 86Q60 72 102 86L104 112H18Z" fill="#A9B8E8"/><circle cx="40" cy="96" r="1.8" fill="#fff" stroke="none"/><circle cx="60" cy="100" r="1.8" fill="#fff" stroke="none"/><circle cx="80" cy="95" r="1.8" fill="#fff" stroke="none"/><path d="M25 18a10 10 0 1 0 9 14 8 8 0 1 1-9-14z" fill="#F9D56E"/></g><g class="zz" font-family="sans-serif" font-weight="700" fill="${O}"><text x="88" y="34" font-size="13">z</text><text x="98" y="22" font-size="10">z</text></g>`,
+ supplement:cat('ginger','open')+`<g ${S2}><rect x="82" y="86" width="18" height="24" rx="3" fill="#F2A65A"/><rect x="80" y="80" width="22" height="7" rx="2" fill="#fff"/><rect x="85" y="94" width="12" height="9" rx="1" fill="#fff"/><rect x="103" y="104" width="10" height="5" rx="2.5" fill="#fff" transform="rotate(-25 108 106)"/></g><g class="oa" ${S2}><rect class="pill" x="87" y="72" width="10" height="5" rx="2.5" fill="#fff"/></g>`,
+ rust:`<g class="oa" fill="none" stroke="#fff" stroke-width="2.4"><circle class="ring" cx="60" cy="72" r="30"/><circle class="ring r2" cx="60" cy="72" r="30"/></g>`+cat('grey','sleep')+`<g class="oa legs" ${S2}><ellipse cx="48" cy="106" rx="15" ry="5.5" fill="${COAT.grey}"/><ellipse cx="72" cy="106" rx="15" ry="5.5" fill="${COAT.grey}"/><path d="M56 92 60 80 64 92Z" fill="${COAT.grey}"/></g><g ${S2}><g class="sw"><ellipse cx="88" cy="84" rx="4" ry="9" fill="#8FC27A" transform="rotate(-25 88 84)"/><ellipse cx="99" cy="83" rx="4" ry="9" fill="#8FC27A" transform="rotate(25 99 83)"/><ellipse cx="93.5" cy="78" rx="4" ry="10" fill="#A6D18F"/></g><path d="M84 94h20l-3 16H87Z" fill="#D98B5F"/></g>`,
+ zelf:cat('cream','open')+`<g class="oa" ${S2}><path d="M102 54v16" stroke-width="3"/><rect x="90" y="24" width="24" height="30" rx="5" fill="${RED}"/><path d="M95 34h14" stroke-width="3"/><path class="flag" d="M114 44h6v-8h-6" fill="#F9D56E"/></g><g class="env" ${S2}><rect x="80" y="90" width="27" height="19" rx="2" fill="#fff"/><path d="M80 90l13.5 10L107 90" fill="none"/>${heart(93.5,96,.45)}</g>`
+};
+const art=(t,mode='')=>`<svg class="art a-${t.id} ${mode}" style="--d:-${(I.indexOf(t)*0.73).toFixed(2)}s" viewBox="0 8 120 108" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${DECO[t.id]}${mode==='sleep'?sleepCat(t.coat):ART[t.id]}</svg>`;
 
 const CAP='#C2412D', RARE='#D9A21B';
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -184,7 +282,7 @@ async function giphy(q){
 const H=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path ${f?'':'class="e"'} d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 4.2 2.6.6-1.5 2.1-2.6 4.2-2.6 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>`;
 const pips=t=>!t.m?'<span>onbeperkt</span>':out(t)?`<span>${t.own?'morgen weer':'op voor vandaag'}</span>`:`<span class="sr-only">nog ${left(t)} van ${t.m}</span>`+Array.from({length:t.m},(_,k)=>H(k<left(t))).join('');
 function render(){
-  g.innerHTML=I.map((t,i)=>`<button class="t ${t.own?'own':''} ${out(t)?'op':''}" data-i="${i}" style="background:${t.bg}">${art(t)}<span class="lb"><span class="nm">${t.n}</span><span class="pp">${pips(t)}</span></span></button>`).join('');
+  g.innerHTML=I.map((t,i)=>`<button class="t ${t.own?'own':''} ${out(t)?'op':''}" data-i="${i}" style="background:${t.bg}">${art(t,out(t)?'sleep':'')}<span class="lb"><span class="nm">${t.n}</span><span class="pp">${pips(t)}</span></span></button>`).join('');
   g.querySelectorAll('.t').forEach(b=>b.onclick=()=>tap(+b.dataset.i));
   $('jk').classList.toggle('used',S.joker);
 }
@@ -240,7 +338,7 @@ async function send(i,extra,force=false){
   A(ct,[{transform:'none',opacity:1},{transform:'translate(-30px,-80px) rotate(-30deg)',opacity:0}],{duration:340,easing:'ease-out'},[{opacity:1},{opacity:0}]);
   A(cb,[{transform:'none',opacity:1},{transform:'translate(18px,90px) rotate(18deg)',opacity:0}],{duration:340,easing:'ease-in'},[{opacity:1},{opacity:0}]);
   hearts(col);
-  await card(`<div class="ph" style="background:${t.bg}">${art(t)}</div><div class="bd">${rare?'<span class="tag">Zeldzaam · met extra liefde</span>':''}<h2>${esc(title)}</h2><p>${esc(line)}</p>
+  await card(`<div class="ph" style="background:${t.bg}">${art(t,'act')}</div><div class="bd">${rare?'<span class="tag">Zeldzaam · met extra liefde</span>':''}<h2>${esc(title)}</h2><p>${esc(line)}</p>
     ${GIPHY_KEY?`<div class="gl" id="gl">Gifje erbij?</div><div class="gif" id="gf"></div><div class="gs"><input id="q" placeholder="Zoek een gifje" aria-label="Zoek een gifje" enterkeyhint="search" autocomplete="off"></div><div class="by">Powered by GIPHY</div>`:''}
     <div class="st" id="st">Versturen…</div></div>`);
   try{await sent;status('','Verstuurd naar '+NAME);listenForReply(since,m=>status('ok',m))}
@@ -260,7 +358,7 @@ async function gifs(t,title){
 
 async function calm(t){
   await show();cp.style.display='none';
-  await card(`<div class="ph" style="background:${t.bg}">${art(t)}</div><div class="bd"><h2>Neem je tijd</h2><p>${NAME} weet dat je even rust nodig hebt.</p><div class="st" id="st">Versturen…</div></div>`);
+  await card(`<div class="ph" style="background:${t.bg}">${art(t,'act')}</div><div class="bd"><h2>Neem je tijd</h2><p>${NAME} weet dat je even rust nodig hebt.</p><div class="st" id="st">Versturen…</div></div>`);
   try{await publish({title:'Even rust nodig',message:'Ze heeft even rust nodig. Geen verzoek, wel goed om te weten.',tags:[t.tag],priority:3});status('','Verstuurd')}
   catch{status('bad','Niet verstuurd. Probeer het nog eens.')}
 }
