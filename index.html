@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lief">
+<meta name="theme-color" content="#F5F3EF">
+<meta name="robots" content="noindex">
+<title>Lief</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F3EF;--surface:#EAE6E0;--ink:#1C1B1A;--muted:#6B6762;--line:#DDD8D1;--accent:#C2412D;--r:10px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);overscroll-behavior:none}
+body{font-family:'Instrument Sans',-apple-system,system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#app{position:relative;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 12px);overflow:hidden;max-width:520px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:nowrap}
+.jk{all:unset;box-sizing:border-box;font-size:13px;font-weight:500;padding:0 12px;height:44px;display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:background .15s,transform .1s,opacity .2s}
+.jk:active{transform:scale(.97)}.jk.used{opacity:.4}
+.g{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:8px;min-height:0}
+.t{all:unset;box-sizing:border-box;position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--surface) center/cover;transition:transform .12s,opacity .2s,filter .2s}
+.t:active{transform:scale(.96)}
+.t:focus-visible,.jk:focus-visible,#hp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.t::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent)}
+.lb{position:absolute;left:9px;right:8px;bottom:8px;z-index:1;color:#fff}
+.nm{display:block;font-weight:500;font-size:14px;line-height:1.15}
+.pp{display:flex;gap:3px;align-items:center;margin-top:4px;font-size:11px;min-height:12px}
+.pp svg{width:12px;height:12px;overflow:visible}.pp path{fill:#fff}.pp path.e{fill:none;stroke:#fff;stroke-width:2.5}
+.t.op{filter:grayscale(1);opacity:.4}
+.t.own::after{display:none}.t.own .lb{color:var(--ink)}.t.own .pp path{fill:var(--ink)}.t.own .pp path.e{fill:none;stroke:var(--ink)}
+.t.own .plus{position:absolute;top:8px;left:9px;font-size:22px;line-height:1;color:var(--muted)}
+#hp{all:unset;box-sizing:border-box;margin-top:12px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--accent);color:#fff;font-weight:500;font-size:16px;cursor:pointer;transition:transform .1s}
+#hp:active{transform:scale(.98)}
+#ov{position:fixed;inset:0;background:rgba(28,27,26,.55);display:none;align-items:center;justify-content:center;z-index:4}
+.cap{position:relative;width:92px;height:92px}
+.cap div{position:absolute;left:0;width:92px;height:46px}
+.ct{top:0;border-radius:46px 46px 0 0}.cb{bottom:0;border-radius:0 0 46px 46px;background:#fff;border-top:2px solid var(--bg)}
+#cd{position:absolute;background:var(--bg);border-radius:14px;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;opacity:0}
+#cd .ph{height:130px;background:center/cover}
+#cd .bd{padding:16px 18px 18px}
+#cd h2{font-weight:500;font-size:20px;letter-spacing:-.01em;margin:0 0 2px;overflow-wrap:anywhere}
+#cd p{margin:0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:500;color:#7A4E0B;background:#F6E3BC;padding:2px 8px;border-radius:6px;margin-bottom:8px}
+.gl{margin-top:14px;font-size:13px;font-weight:500}
+.gif{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.gif button{all:unset;aspect-ratio:1;border-radius:8px;background:var(--surface) center/cover;cursor:pointer}
+.gif button.sel{outline:2px solid var(--ink);outline-offset:2px}
+.gs{margin-top:8px}
+.gs input{width:100%;font:inherit;font-size:16px;height:44px;padding:0 12px;border-radius:var(--r);border:1px solid var(--line);background:#fff;-webkit-user-select:text;user-select:text}
+.by{font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+.st{margin-top:12px;font-size:13px;color:var(--muted)}
+.st.ok{color:#2F6B3A}.st.bad{color:#B42318}
+.h{position:absolute;pointer-events:none;font-size:16px}
+#sh{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-radius:16px 16px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);z-index:5;border-top:1px solid var(--line);max-width:520px;margin:0 auto}
+#sh.on{transform:none}
+#sh h2{font-weight:500;font-size:20px;margin:0 0 12px}
+#sh label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+#sh input{width:100%;font:inherit;font-size:16px;height:48px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:#fff;outline:none;-webkit-user-select:text;user-select:text}
+#sh input:focus{border-color:var(--ink)}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch button{all:unset;box-sizing:border-box;height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);border:1px solid var(--line);cursor:pointer;font-weight:500}
+.ch button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}
+.go,.no{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;font-weight:500;cursor:pointer}
+.go{background:var(--ink);color:#fff}.no{border:1px solid var(--line)}
+.err{color:#B42318;font-size:13px;margin-top:6px;min-height:16px}
+#toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);z-index:6;background:var(--ink);color:#fff;font-size:14px;padding:12px 14px;border-radius:12px;opacity:0;pointer-events:none;max-width:488px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.t,#sh,#hp,.jk{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>Waar heb je zin in?</h1><button class="jk" id="jk">Zware dag refresh</button></header>
+  <div class="g" id="g"></div>
+  <button id="hp">Ik heb je hulp nodig</button>
+</div>
+<div id="ov" role="dialog" aria-modal="true" aria-live="polite"><div class="cap" id="cp"><div class="ct" id="ctp"></div><div class="cb" id="cbt"></div></div><div id="cd"></div></div>
+<div id="sh" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status"></div>
+<script>
+/* ===== Instellingen: hier pas je alles aan ===== */
+const TOPIC = 'hulp-99fa90bc00ddc1c6f187';      // geheim kanaal: verzoeken naar Mathijn
+const REPLY = TOPIC + '-terug';                  // kanaal voor "Komt eraan" terug naar haar
+const NAME = 'Mathijn';
+const GIPHY_KEY = '';                            // eigen sleutel van developers.giphy.com; leeg = geen gifjes
+const RESET_HOUR = 4;                            // de dag begint om 04:00
+// shortcut: Unsplash stand-in photos, replace f with jullie eigen foto's (bijv. 'fotos/thee.jpg')
+const P = id => `https://images.unsplash.com/photo-${id}?w=360&q=70&auto=format&fit=crop`;
+const I = [
+ {id:'knuffel', n:'Knuffel', m:0, f:P('1591969851586-adbbd4accf81'), tag:'hugging_face', gif:'cute hug', L:['Armen staan al open','Eentje van minstens tien tellen']},
+ {id:'kruik', n:'Kruik', m:3, f:P('1674475760738-8c7af859f821'), tag:'fire', gif:'cozy blanket', L:['Waterkoker staat aan','Warme voetjes komen eraan']},
+ {id:'thee', n:'Thee of koffie', m:3, f:P('1555447014-7ead71574544'), tag:'tea', gif:'cute tea', ask:'choice', L:['Wordt gezet','Met een koekje erbij, misschien']},
+ {id:'chocola', n:'Chocola', m:1, f:P('1623660053975-cf75a8be0908'), tag:'chocolate_bar', gif:'chocolate cute', L:['Het laatste stukje is voor jou','Chocola onderweg']},
+ {id:'snack', n:'Snack', m:2, f:P('1707063017149-a3cd268776c4'), tag:'popcorn', gif:'snack cute', L:['Even in de kast kijken','Iets lekkers komt eraan']},
+ {id:'massage', n:'Massage', m:1, f:P('1741522509438-a120c0bb5e88'), tag:'raised_hands', gif:'massage cute', L:['Handen worden warm gewreven','Schouders of voetjes?']},
+ {id:'kijken', n:'Samen kijken', m:1, f:P('1652363038824-fa658b8a8aaa'), tag:'tv', gif:'movie night cute', L:['Bank, dekentje, afstandsbediening','Jij mag kiezen']},
+ {id:'buiten', n:'Naar buiten', m:1, f:P('1758438919146-f3f59a6d2544'), tag:'evergreen_tree', gif:'cute walk', L:['Jas aan, frisse lucht','Rondje om het blok?']},
+ {id:'bed', n:'Kom naar bed', m:0, f:P('1757417983938-2c2a931d41aa'), tag:'bed', gif:'sleepy cute', L:['Lampje uit, ik kom eraan','Nog even tandenpoetsen']},
+ {id:'supplement', n:'Supplementen', m:0, f:P('1778036086681-17b229d095a4'), tag:'pill', gif:'vitamins cute', ask:'opt', L:['Komt eraan, met een glas water']},
+ {id:'rust', n:'Even rust', m:0, f:P('1597280683920-5ef8eca23fac'), tag:'leaves', calm:true},
+ {id:'zelf', n:'Zelf invullen', m:1, own:true, tag:'love_letter', gif:'love cute', ask:'req', L:['Wens is genoteerd']}
+];
+/* ================================================= */
+
+const CAP='#C2412D', RARE='#D9A21B';
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id), g=$('g'), ov=$('ov'), cd=$('cd'), cp=$('cp'), ct=$('ctp'), cb=$('cbt'), sh=$('sh');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---- dagtegoed: één dag loopt van RESET_HOUR tot RESET_HOUR ----
+function dayKey(now=Date.now()){const d=new Date(now-RESET_HOUR*3600e3);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem('lief')||'{}')}catch{S={}}if(S.day!==dayKey())S={day:dayKey(),used:{},joker:false};save()}
+function save(){localStorage.setItem('lief',JSON.stringify(S))}
+const used=t=>S.used[t.id]||0, left=t=>t.m-used(t), out=t=>t.m&&left(t)<=0;
+
+// ---- ntfy ----
+async function publish(msg){
+  const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(Object.assign({topic:TOPIC},msg))});
+  if(!r.ok)throw new Error('ntfy '+r.status);
+}
+const replyAction=()=>[{action:'http',label:'Komt eraan!',url:`https://ntfy.sh/${REPLY}`,method:'POST',body:`${NAME} komt eraan`,clear:true}];
+let pollTimer=null;
+function listenForReply(since,onReply){
+  clearInterval(pollTimer);let n=0;
+  pollTimer=setInterval(async()=>{
+    if(++n>60||ov.style.display==='none'){clearInterval(pollTimer);return} // max 3 min, stops when the card closes
+    try{const txt=await (await fetch(`https://ntfy.sh/${REPLY}/json?poll=1&since=${since}`)).text();
+      const last=txt.trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)).filter(m=>m.event==='message').pop();
+      if(last){clearInterval(pollTimer);onReply(last.message)}}catch{}
+  },3000);
+}
+
+// ---- GIPHY ----
+async function giphy(q){
+  if(!GIPHY_KEY)return [];
+  const r=await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(q)}&limit=3&rating=g&lang=nl`);
+  if(!r.ok)return [];
+  return (await r.json()).data.map(d=>({thumb:d.images.fixed_height_small.url,full:d.images.downsized.url,title:d.title}));
+}
+
+// ---- weergave ----
+const H=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path ${f?'':'class="e"'} d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 4.2 2.6.6-1.5 2.1-2.6 4.2-2.6 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>`;
+const pips=t=>!t.m?'<span>onbeperkt</span>':out(t)?`<span>${t.own?'morgen weer':'op voor vandaag'}</span>`:`<span class="sr-only">nog ${left(t)} van ${t.m}</span>`+Array.from({length:t.m},(_,k)=>H(k<left(t))).join('');
+function render(){
+  g.innerHTML=I.map((t,i)=>`<button class="t ${t.own?'own':''} ${out(t)?'op':''}" data-i="${i}" style="${t.f?`background-image:url(${t.f})`:''}">${t.own?'<span class="plus" aria-hidden="true">+</span>':''}<span class="lb"><span class="nm">${t.n}</span><span class="pp">${pips(t)}</span></span></button>`).join('');
+  g.querySelectorAll('.t').forEach(b=>b.onclick=()=>tap(+b.dataset.i));
+  $('jk').classList.toggle('used',S.joker);
+}
+const A=(el,k,o)=>rm?Promise.resolve():el.animate(k,Object.assign({fill:'forwards'},o)).finished;
+function pop(){if(rm)return;g.querySelectorAll('.t').forEach((b,k)=>b.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:320,delay:k*30,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
+function hearts(c){if(rm)return;for(let k=0;k<10;k++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.color=c;ov.appendChild(h);const a=Math.random()*6.28,r=80+Math.random()*60;h.animate([{transform:'translate(0,0) scale(.5)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1.1)`,opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)'}).finished.then(()=>h.remove())}}
+function card(html){cd.innerHTML=html;cd.style.opacity=1;return A(cd,[{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:380,easing:'cubic-bezier(.34,1.4,.64,1)'})}
+function show(){ov.style.display='flex';cp.style.display='block';[cp,ct,cb,cd].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));cd.style.opacity=0;return A(ov,[{opacity:0},{opacity:1}],{duration:180})}
+function shake(el){if(!rm)el.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260})}
+function toast(msg){const t=$('toast');t.textContent=msg;if(rm){t.style.opacity=1;setTimeout(()=>t.style.opacity=0,3500);return}t.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none',offset:.1},{opacity:1,transform:'none',offset:.88},{opacity:0,transform:'translateY(-8px)'}],{duration:3800,fill:'forwards'})}
+function status(cls,txt){const s=$('st');if(s){s.className='st '+cls;s.textContent=txt}}
+
+// ---- acties ----
+function tap(i){
+  load();const t=I[i];
+  if(out(t)){render();return shake(g.children[i])}
+  if(t.calm)return calm(t);
+  if(!t.ask)return send(i,'');
+  let body='';
+  if(t.ask==='choice')body=`<div class="ch"><button data-v="Thee" class="sel">Thee</button><button data-v="Koffie">Koffie</button></div>`;
+  if(t.ask==='opt')body=`<label for="tx">Welk supplement? (mag leeg)</label><input id="tx" placeholder="Magnesium" maxlength="60" autocomplete="off">`;
+  if(t.ask==='req')body=`<label for="tx">Wat wil je vragen? Eén keer per dag.</label><input id="tx" placeholder="Voetjes onder de deken stoppen" maxlength="80" autocomplete="off"><div class="err" id="er"></div>`;
+  sh.innerHTML=`<h2>${t.n}</h2>${body}<div class="row"><button class="no" id="no">Terug</button><button class="go" id="go">Versturen</button></div>`;sh.classList.add('on');
+  sh.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{sh.querySelectorAll('.ch button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+  const tx=$('tx');if(tx){tx.focus();tx.oninput=()=>{const e=$('er');if(e)e.textContent=''}}
+  $('no').onclick=()=>sh.classList.remove('on');
+  $('go').onclick=()=>{let extra='';
+    if(t.ask==='choice')extra=sh.querySelector('.ch .sel').dataset.v;
+    if(t.ask==='opt')extra=tx.value.trim();
+    if(t.ask==='req'){extra=tx.value.trim();if(!extra){$('er').textContent='Schrijf eerst wat je wilt';return}}
+    sh.classList.remove('on');send(i,extra)};
+}
+
+async function send(i,extra){
+  const t=I[i];
+  S.used[t.id]=used(t)+1;save();render();
+  const title=t.ask==='choice'?`Kopje ${extra.toLowerCase()}`:t.own?extra:t.n+(extra?`: ${extra}`:'');
+  const line=t.L[Math.floor(Math.random()*t.L.length)];
+  const since=Math.floor(Date.now()/1000)-1;
+  const sent=publish({title,message:line,tags:[t.tag],priority:4,actions:replyAction()});
+  const rare=Math.random()<0.15,col=rare?RARE:CAP;ct.style.background=col;
+  await show();
+  await A(cp,[{transform:'translateY(-280px)'},{transform:'translateY(0)'}],{duration:500,easing:'cubic-bezier(.34,1.5,.64,1)'});
+  await A(cp,[{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:rare?620:400});
+  A(ct,[{transform:'none',opacity:1},{transform:'translate(-30px,-80px) rotate(-30deg)',opacity:0}],{duration:340,easing:'ease-out'});
+  A(cb,[{transform:'none',opacity:1},{transform:'translate(18px,90px) rotate(18deg)',opacity:0}],{duration:340,easing:'ease-in'});
+  cp.style.display=rm?'none':cp.style.display;
+  hearts(col);
+  await card(`${t.f?`<div class="ph" style="background-image:url(${t.f})"></div>`:''}<div class="bd">${rare?'<span class="tag">Zeldzaam · met extra liefde</span>':''}<h2>${esc(title)}</h2><p>${esc(line)}</p>
+    ${GIPHY_KEY?`<div class="gl" id="gl">Gifje erbij?</div><div class="gif" id="gf"></div><div class="gs"><input id="q" placeholder="Zoek een gifje" aria-label="Zoek een gifje" enterkeyhint="search" autocomplete="off"></div><div class="by">Powered by GIPHY</div>`:''}
+    <div class="st" id="st">Versturen…</div></div>`);
+  try{await sent;status('','Verstuurd naar '+NAME);listenForReply(since,m=>status('ok',m))}
+  catch{S.used[t.id]=Math.max(0,used(t)-1);save();render();status('bad','Niet verstuurd. Heb je internet? Probeer het nog eens.')}
+  if(GIPHY_KEY)gifs(t,title);
+}
+
+async function gifs(t,title){
+  const box=$('gf');if(!box)return;
+  const fill=list=>{box.innerHTML=list.map((x,k)=>`<button data-k="${k}" style="background-image:url(${x.thumb})" aria-label="${esc(x.title||'Gifje')}"></button>`).join('');
+    box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+      try{await publish({title:`Gifje bij: ${title}`,message:'💌',attach:list[+b.dataset.k].full,filename:'gifje.gif',priority:3});status('ok','Gifje ook verstuurd')}
+      catch{status('bad','Gifje niet verstuurd, probeer opnieuw')}})};
+  fill(await giphy(t.gif));
+  $('q').onkeydown=async e=>{const v=e.target.value.trim();if(e.key==='Enter'&&v){e.target.blur();$('gl').textContent=`Resultaten voor "${v}"`;fill(await giphy(v))}};
+}
+
+async function calm(t){
+  await show();cp.style.display='none';
+  await card(`<div class="ph" style="background-image:url(${t.f})"></div><div class="bd"><h2>Neem je tijd</h2><p>${NAME} weet dat je even rust nodig hebt.</p><div class="st" id="st">Versturen…</div></div>`);
+  try{await publish({title:'Even rust nodig',message:'Ze heeft even rust nodig. Geen verzoek, wel goed om te weten.',tags:[t.tag],priority:3});status('','Verstuurd')}
+  catch{status('bad','Niet verstuurd. Probeer het nog eens.')}
+}
+
+$('hp').onclick=async()=>{
+  await show();cp.style.display='none';
+  const since=Math.floor(Date.now()/1000)-1;
+  await card(`<div class="bd"><h2>${NAME} wordt gewaarschuwd</h2><p>Dringende melding.</p><div class="st" id="st">Versturen…</div></div>`);
+  try{await publish({title:'Ik heb je hulp nodig',message:'Dringend: ze heeft je nu nodig.',tags:['rotating_light'],priority:5,actions:replyAction()});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(since,m=>status('ok',m))}
+  catch{status('bad','Niet verstuurd! Bel hem even.')}
+};
+
+$('jk').onclick=async()=>{
+  load();if(S.joker){toast('De refresh is vandaag al gebruikt. Morgen weer.');return shake($('jk'))}
+  S.used={};S.joker=true;save();render();pop();
+  toast(`Alles staat weer vol. ${NAME} weet dat het een zware dag is.`);
+  try{await publish({title:'Zware dag refresh',message:'Ze heeft alles weer aangevuld. Het is een zware dag, extra lief zijn vandaag.',tags:['sparkling_heart'],priority:4})}
+  catch{toast(`Aangevuld, maar ${NAME} kreeg geen seintje (geen internet?)`)}
+};
+
+ov.onclick=e=>{if(e.target===ov||e.target===cp)close()};
+cd.onclick=e=>{if(!e.target.closest('.gif,.gs,.by'))close()};
+function close(){ov.style.display='none';clearInterval(pollTimer)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();render()}});
+
+// self-check, open with #test: the day starts at RESET_HOUR
+if(location.hash==='#test'){const b=new Date(2026,0,2,RESET_HOUR,0,0).getTime();
+  console.assert(dayKey(b-1)==='2026-1-1','03:59 belongs to the previous day');
+  console.assert(dayKey(b)==='2026-1-2','04:00 starts a new day');
+  console.log('selftest done')}
+
+load();render();pop();
+</script>
+</body>
+</html>
