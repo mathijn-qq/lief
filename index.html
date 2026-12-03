@@ -28,14 +28,12 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .t{all:unset;box-sizing:border-box;position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--surface) center/cover;transition:transform .12s,opacity .2s,filter .2s}
 .t:active{transform:scale(.96)}
 .t:focus-visible,.jk:focus-visible,#hp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.t::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent)}
-.lb{position:absolute;left:9px;right:8px;bottom:8px;z-index:1;color:#fff}
+.t .art{position:absolute;left:0;right:0;top:4px;width:100%;height:calc(100% - 44px)}
+.lb{position:absolute;left:9px;right:8px;bottom:8px;z-index:1;color:var(--ink)}
 .nm{display:block;font-weight:500;font-size:14px;line-height:1.15}
 .pp{display:flex;gap:3px;align-items:center;margin-top:4px;font-size:11px;min-height:12px}
-.pp svg{width:12px;height:12px;overflow:visible}.pp path{fill:#fff}.pp path.e{fill:none;stroke:#fff;stroke-width:2.5}
+.pp svg{width:12px;height:12px;overflow:visible}.pp path{fill:var(--accent)}.pp path.e{fill:none;stroke:var(--accent);stroke-width:2.5}
 .t.op{filter:grayscale(1);opacity:.4}
-.t.own::after{display:none}.t.own .lb{color:var(--ink)}.t.own .pp path{fill:var(--ink)}.t.own .pp path.e{fill:none;stroke:var(--ink)}
-.t.own .plus{position:absolute;top:8px;left:9px;font-size:22px;line-height:1;color:var(--muted)}
 #hp{all:unset;box-sizing:border-box;margin-top:12px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--accent);color:#fff;font-weight:500;font-size:16px;cursor:pointer;transition:transform .1s}
 #hp:active{transform:scale(.98)}
 #ov{position:fixed;inset:0;background:rgba(28,27,26,.55);display:none;align-items:center;justify-content:center;z-index:4}
@@ -43,7 +41,7 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .cap div{position:absolute;left:0;width:92px;height:46px}
 .ct{top:0;border-radius:46px 46px 0 0}.cb{bottom:0;border-radius:0 0 46px 46px;background:#fff;border-top:2px solid var(--bg)}
 #cd{position:absolute;background:var(--bg);border-radius:14px;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;opacity:0}
-#cd .ph{height:130px;background:center/cover}
+#cd .ph{height:150px}#cd .ph svg{width:100%;height:100%;display:block}
 #cd .bd{padding:16px 18px 18px}
 #cd h2{font-weight:500;font-size:20px;letter-spacing:-.01em;margin:0 0 2px;overflow-wrap:anywhere}
 #cd p{margin:0;color:var(--muted);font-size:14px}
@@ -91,23 +89,59 @@ const REPLY = TOPIC + '-terug';                  // kanaal voor "Komt eraan" ter
 const NAME = 'Mathijn';
 const GIPHY_KEY = '';                            // eigen sleutel van developers.giphy.com; leeg = geen gifjes
 const RESET_HOUR = 4;                            // de dag begint om 04:00
-// shortcut: Unsplash stand-in photos, replace f with jullie eigen foto's (bijv. 'fotos/thee.jpg')
-const P = id => `https://images.unsplash.com/photo-${id}?w=360&q=70&auto=format&fit=crop`;
+// bg = achtergrondkleur van de kattentekening; de tekening zelf staat in ART hieronder
 const I = [
- {id:'knuffel', n:'Knuffel', m:0, f:P('1591969851586-adbbd4accf81'), tag:'hugging_face', gif:'cute hug', L:['Armen staan al open','Eentje van minstens tien tellen']},
- {id:'kruik', n:'Kruik', m:3, f:P('1674475760738-8c7af859f821'), tag:'fire', gif:'cozy blanket', L:['Waterkoker staat aan','Warme voetjes komen eraan']},
- {id:'thee', n:'Thee of koffie', m:3, f:P('1555447014-7ead71574544'), tag:'tea', gif:'cute tea', ask:'choice', L:['Wordt gezet','Met een koekje erbij, misschien']},
- {id:'chocola', n:'Chocola', m:1, f:P('1623660053975-cf75a8be0908'), tag:'chocolate_bar', gif:'chocolate cute', L:['Het laatste stukje is voor jou','Chocola onderweg']},
- {id:'snack', n:'Snack', m:2, f:P('1707063017149-a3cd268776c4'), tag:'popcorn', gif:'snack cute', L:['Even in de kast kijken','Iets lekkers komt eraan']},
- {id:'massage', n:'Massage', m:1, f:P('1741522509438-a120c0bb5e88'), tag:'raised_hands', gif:'massage cute', L:['Handen worden warm gewreven','Schouders of voetjes?']},
- {id:'kijken', n:'Samen kijken', m:1, f:P('1652363038824-fa658b8a8aaa'), tag:'tv', gif:'movie night cute', L:['Bank, dekentje, afstandsbediening','Jij mag kiezen']},
- {id:'buiten', n:'Naar buiten', m:1, f:P('1758438919146-f3f59a6d2544'), tag:'evergreen_tree', gif:'cute walk', L:['Jas aan, frisse lucht','Rondje om het blok?']},
- {id:'bed', n:'Kom naar bed', m:0, f:P('1757417983938-2c2a931d41aa'), tag:'bed', gif:'sleepy cute', L:['Lampje uit, ik kom eraan','Nog even tandenpoetsen']},
- {id:'supplement', n:'Supplementen', m:0, f:P('1778036086681-17b229d095a4'), tag:'pill', gif:'vitamins cute', ask:'opt', L:['Komt eraan, met een glas water']},
- {id:'rust', n:'Even rust', m:0, f:P('1597280683920-5ef8eca23fac'), tag:'leaves', calm:true},
- {id:'zelf', n:'Zelf invullen', m:1, own:true, tag:'love_letter', gif:'love cute', ask:'req', L:['Wens is genoteerd']}
+ {id:'knuffel', n:'Knuffel', m:0, bg:'#FBE3E8', tag:'hugging_face', gif:'cat hug', L:['Armen staan al open','Eentje van minstens tien tellen']},
+ {id:'kruik', n:'Kruik', m:3, bg:'#FCE5D6', tag:'fire', gif:'cozy cat', L:['Waterkoker staat aan','Warme voetjes komen eraan']},
+ {id:'thee', n:'Thee of koffie', m:3, bg:'#E3F1EA', tag:'tea', gif:'cat tea', ask:'choice', L:['Wordt gezet','Met een koekje erbij, misschien']},
+ {id:'chocola', n:'Chocola', m:1, bg:'#F3E6DA', tag:'chocolate_bar', gif:'chocolate cute', L:['Het laatste stukje is voor jou','Chocola onderweg']},
+ {id:'snack', n:'Snack', m:2, bg:'#FFF1CC', tag:'popcorn', gif:'cat snack', L:['Even in de kast kijken','Iets lekkers komt eraan']},
+ {id:'massage', n:'Massage', m:1, bg:'#ECE6FA', tag:'raised_hands', gif:'cat massage', L:['Handen worden warm gewreven','Schouders of voetjes?']},
+ {id:'kijken', n:'Samen kijken', m:1, bg:'#E2ECF8', tag:'tv', gif:'cat watching tv', L:['Bank, dekentje, afstandsbediening','Jij mag kiezen']},
+ {id:'buiten', n:'Naar buiten', m:1, bg:'#E5F2DC', tag:'evergreen_tree', gif:'cat walk', L:['Jas aan, frisse lucht','Rondje om het blok?']},
+ {id:'bed', n:'Kom naar bed', m:0, bg:'#E4E2F5', tag:'bed', gif:'sleepy cat', L:['Lampje uit, ik kom eraan','Nog even tandenpoetsen']},
+ {id:'supplement', n:'Supplementen', m:0, bg:'#DFF2EE', tag:'pill', gif:'cat vitamins', ask:'opt', L:['Komt eraan, met een glas water']},
+ {id:'rust', n:'Even rust', m:0, bg:'#E8F1E1', tag:'leaves', calm:true},
+ {id:'zelf', n:'Zelf invullen', m:1, bg:'#F5EFE6', own:true, tag:'love_letter', gif:'cat love', ask:'req', L:['Wens is genoteerd']}
 ];
 /* ================================================= */
+
+// ---- kattentekeningen (SVG, viewBox 120x150; de kat zit in het midden, spullen rechts) ----
+const O='#3A2E2A', PINK='#F4A6B4', RED='#E8604C';
+const COAT={ginger:'#F6B886',grey:'#CFCBD8',cream:'#F7E6CC'};
+const heart=(x,y,s,f=RED)=>`<path transform="translate(${x} ${y}) scale(${s})" vector-effect="non-scaling-stroke" d="M0 5C-5-1-11 3-8 9L0 16 8 9C11 3 5-1 0 5Z" fill="${f}" stroke="${O}" stroke-width="2"/>`;
+const EYES={
+  open:`<circle cx="51" cy="55" r="3.2" fill="${O}"/><circle cx="69" cy="55" r="3.2" fill="${O}"/><circle cx="52.2" cy="53.8" r="1.1" fill="#fff"/><circle cx="70.2" cy="53.8" r="1.1" fill="#fff"/>`,
+  up:`<circle cx="52" cy="53" r="3.2" fill="${O}"/><circle cx="70" cy="53" r="3.2" fill="${O}"/><circle cx="53" cy="52" r="1.1" fill="#fff"/><circle cx="71" cy="52" r="1.1" fill="#fff"/>`,
+  happy:`<path d="M47 57q4-5 8 0M65 57q4-5 8 0" fill="none"/>`,
+  sleep:`<path d="M47 55q4 4 8 0M65 55q4 4 8 0" fill="none"/>`};
+function cat(coat,eyes='open',paws=true){const f=COAT[coat];return `<g stroke="${O}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="60" cy="111" rx="34" ry="4" fill="#000" opacity=".06" stroke="none"/>
+ <path d="M38 98C18 96 16 74 27 70" fill="none" stroke-width="9"/><path d="M38 98C18 96 16 74 27 70" fill="none" stroke="${f}" stroke-width="4.6"/>
+ <ellipse cx="60" cy="90" rx="25" ry="20" fill="${f}"/><ellipse cx="60" cy="95" rx="12" ry="10" fill="#fff" opacity=".55" stroke="none"/>
+ <path d="M39 50 41 28 56 40Z" fill="${f}"/><path d="M81 50 79 28 64 40Z" fill="${f}"/>
+ <path d="M43 44 44 33 51 39Z" fill="${PINK}" stroke="none"/><path d="M77 44 76 33 69 39Z" fill="${PINK}" stroke="none"/>
+ <ellipse cx="60" cy="56" rx="25" ry="20" fill="${f}"/>
+ ${EYES[eyes]}
+ <path d="M58 61h4l-2 2.6z" fill="#E77F8F" stroke="none"/><path d="M60 63.6q-2.5 3-5 1M60 63.6q2.5 3 5 1" fill="none" stroke-width="1.6"/>
+ <ellipse cx="45" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/><ellipse cx="75" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/>
+ ${paws?`<ellipse cx="51" cy="108" rx="6" ry="4" fill="${f}"/><ellipse cx="69" cy="108" rx="6" ry="4" fill="${f}"/>`:''}</g>`}
+const S2=`stroke="${O}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+const ART={
+ knuffel:cat('ginger','happy',false)+heart(60,82,1.7)+`<g ${S2}><ellipse cx="47" cy="100" rx="6" ry="4.5" fill="${COAT.ginger}"/><ellipse cx="73" cy="100" rx="6" ry="4.5" fill="${COAT.ginger}"/></g>`+heart(26,22,.7,PINK)+heart(96,16,.55,PINK),
+ kruik:cat('grey','happy',false)+`<g ${S2}><rect x="55" y="78" width="10" height="9" rx="2" fill="#fff"/><rect x="43" y="85" width="34" height="26" rx="9" fill="${RED}"/><path d="M50 94q5-3 10 0t10 0M50 102q5-3 10 0t10 0" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="45" cy="100" rx="6" ry="4.5" fill="${COAT.grey}"/><ellipse cx="75" cy="100" rx="6" ry="4.5" fill="${COAT.grey}"/></g>`,
+ thee:cat('cream','happy')+`<g ${S2}><rect x="80" y="90" width="22" height="20" rx="4" fill="#fff"/><path d="M102 94q7 0 7 6t-7 6" fill="none"/><path d="M80 96h22" stroke="#9BC7B0" stroke-width="3"/><path d="M86 85q-3-5 0-10M95 85q-3-5 0-10" fill="none" stroke="#9AA5A0" stroke-width="1.8"/></g>`,
+ chocola:cat('ginger','open')+`<g ${S2} transform="translate(83 78) rotate(12)"><rect width="22" height="32" rx="2" fill="#7B4A2E"/><path d="M0 9h22M11 0v16" stroke="#4E2C1A"/><rect y="16" width="22" height="16" rx="1" fill="${RED}"/></g>`,
+ snack:cat('grey','open')+`<g ${S2}><circle cx="84" cy="88" r="4.5" fill="#FFF3C4"/><circle cx="91" cy="84" r="4.5" fill="#FFF3C4"/><circle cx="98" cy="86" r="4.5" fill="#FFF3C4"/><circle cx="103" cy="90" r="4" fill="#FFF3C4"/><path d="M80 90h26l-4 22H84Z" fill="#fff"/><path d="M87 91l1 20M93 91v20M99 91l-1 20" stroke="${RED}" stroke-width="3"/></g>`,
+ massage:cat('cream','happy')+`<g ${S2}><ellipse cx="39" cy="72" rx="9" ry="6.5" fill="${COAT.grey}"/><ellipse cx="81" cy="72" rx="9" ry="6.5" fill="${COAT.grey}"/><circle cx="36" cy="70" r="1.6" fill="${PINK}" stroke="none"/><circle cx="41" cy="69" r="1.6" fill="${PINK}" stroke="none"/><circle cx="79" cy="69" r="1.6" fill="${PINK}" stroke="none"/><circle cx="84" cy="70" r="1.6" fill="${PINK}" stroke="none"/><path d="M98 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM22 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#F9D56E"/></g>`,
+ kijken:cat('ginger','up')+`<g ${S2}><path d="M92 18l-4-7M102 18l4-7" fill="none"/><rect x="82" y="18" width="30" height="22" rx="3" fill="#4A5A6E"/><rect x="85.5" y="21.5" width="23" height="15" rx="1.5" fill="#A9D8F5"/><rect x="72" y="97" width="7" height="13" rx="2" fill="${O}"/></g>`+heart(97,24,.45),
+ buiten:`<rect y="104" width="120" height="46" fill="#CFE5B8"/>`+cat('grey','happy')+`<g ${S2}><circle cx="99" cy="24" r="9" fill="#F9D56E"/><path d="M42 73q18 9 36 0" fill="none" stroke="${RED}" stroke-width="6"/><path d="M72 75l4 12" stroke="${RED}" stroke-width="5"/><circle cx="20" cy="30" r="11" fill="#8FC27A"/><path d="M20 41v12" stroke-width="3"/></g>`,
+ bed:`<ellipse cx="60" cy="62" rx="44" ry="16" fill="#fff" stroke="${O}" stroke-width="2.2"/>`+cat('cream','sleep',false)+`<g ${S2}><path d="M26 86Q60 74 94 86L98 112H22Z" fill="#A9B8E8"/><circle cx="44" cy="96" r="1.8" fill="#fff" stroke="none"/><circle cx="60" cy="100" r="1.8" fill="#fff" stroke="none"/><circle cx="76" cy="95" r="1.8" fill="#fff" stroke="none"/><path d="M25 18a10 10 0 1 0 9 14 8 8 0 1 1-9-14z" fill="#F9D56E"/></g><text x="88" y="34" font-size="13" font-family="sans-serif" font-weight="700" fill="${O}">z</text><text x="98" y="22" font-size="10" font-family="sans-serif" font-weight="700" fill="${O}">z</text>`,
+ supplement:cat('ginger','open')+`<g ${S2}><rect x="82" y="86" width="18" height="24" rx="3" fill="#F2A65A"/><rect x="80" y="80" width="22" height="7" rx="2" fill="#fff"/><rect x="85" y="94" width="12" height="9" rx="1" fill="#fff"/><rect x="103" y="104" width="10" height="5" rx="2.5" fill="#fff" transform="rotate(-25 108 106)"/></g>`,
+ rust:cat('grey','sleep')+`<g ${S2}><ellipse cx="88" cy="84" rx="4" ry="9" fill="#8FC27A" transform="rotate(-25 88 84)"/><ellipse cx="99" cy="83" rx="4" ry="9" fill="#8FC27A" transform="rotate(25 99 83)"/><ellipse cx="93.5" cy="78" rx="4" ry="10" fill="#A6D18F"/><path d="M84 94h20l-3 16H87Z" fill="#D98B5F"/><path d="M20 28q4-4 8 0t8 0M86 30q4-4 8 0t8 0" fill="none" stroke="#9AA5A0" stroke-width="1.8"/></g>`,
+ zelf:cat('cream','open')+`<g ${S2}><rect x="80" y="90" width="27" height="19" rx="2" fill="#fff"/><path d="M80 90l13.5 10L107 90" fill="none"/></g>`+heart(93.5,96,.45)
+};
+const art=t=>`<svg class="art" viewBox="0 8 120 108" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ART[t.id]}</svg>`;
 
 const CAP='#C2412D', RARE='#D9A21B';
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -150,13 +184,15 @@ async function giphy(q){
 const H=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path ${f?'':'class="e"'} d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 4.2 2.6.6-1.5 2.1-2.6 4.2-2.6 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>`;
 const pips=t=>!t.m?'<span>onbeperkt</span>':out(t)?`<span>${t.own?'morgen weer':'op voor vandaag'}</span>`:`<span class="sr-only">nog ${left(t)} van ${t.m}</span>`+Array.from({length:t.m},(_,k)=>H(k<left(t))).join('');
 function render(){
-  g.innerHTML=I.map((t,i)=>`<button class="t ${t.own?'own':''} ${out(t)?'op':''}" data-i="${i}" style="${t.f?`background-image:url(${t.f})`:''}">${t.own?'<span class="plus" aria-hidden="true">+</span>':''}<span class="lb"><span class="nm">${t.n}</span><span class="pp">${pips(t)}</span></span></button>`).join('');
+  g.innerHTML=I.map((t,i)=>`<button class="t ${t.own?'own':''} ${out(t)?'op':''}" data-i="${i}" style="background:${t.bg}">${art(t)}<span class="lb"><span class="nm">${t.n}</span><span class="pp">${pips(t)}</span></span></button>`).join('');
   g.querySelectorAll('.t').forEach(b=>b.onclick=()=>tap(+b.dataset.i));
   $('jk').classList.toggle('used',S.joker);
 }
-const A=(el,k,o)=>rm?Promise.resolve():el.animate(k,Object.assign({fill:'forwards'},o)).finished;
-function pop(){if(rm)return;g.querySelectorAll('.t').forEach((b,k)=>b.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:320,delay:k*30,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
-function hearts(c){if(rm)return;for(let k=0;k<10;k++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.color=c;ov.appendChild(h);const a=Math.random()*6.28,r=80+Math.random()*60;h.animate([{transform:'translate(0,0) scale(.5)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1.1)`,opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)'}).finished.then(()=>h.remove())}}
+// with iOS 'Verminder beweging' every movement becomes a short fade instead of being skipped
+const FADE=[{opacity:0},{opacity:1}];
+const A=(el,k,o,soft=FADE)=>el.animate(rm?soft:k,Object.assign({fill:'forwards'},o,rm?{easing:'ease-out'}:{})).finished;
+function pop(){g.querySelectorAll('.t').forEach((b,k)=>b.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}].map(f=>rm?{opacity:f.opacity}:f),{duration:320,delay:k*30,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
+function hearts(c){for(let k=0;k<10;k++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.color=c;ov.appendChild(h);const a=Math.random()*6.28,r=80+Math.random()*60;h.animate(rm?[{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`,opacity:0},{opacity:1,offset:.3},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`,opacity:0}]:[{transform:'translate(0,0) scale(.5)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1.1)`,opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)'}).finished.then(()=>h.remove())}}
 function card(html){cd.innerHTML=html;cd.style.opacity=1;return A(cd,[{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:380,easing:'cubic-bezier(.34,1.4,.64,1)'})}
 function show(){ov.style.display='flex';cp.style.display='block';[cp,ct,cb,cd].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));cd.style.opacity=0;return A(ov,[{opacity:0},{opacity:1}],{duration:180})}
 function shake(el){if(!rm)el.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260})}
@@ -164,11 +200,17 @@ function toast(msg){const t=$('toast');t.textContent=msg;if(rm){t.style.opacity=
 function status(cls,txt){const s=$('st');if(s){s.className='st '+cls;s.textContent=txt}}
 
 // ---- acties ----
-function tap(i){
+function need(i){
+  const t=I[i];
+  sh.innerHTML=`<h2>${t.n} is op voor vandaag</h2><p style="margin:0 0 4px;color:var(--muted)">Is het echt nodig? Dan vraag je het gewoon toch.</p><button class="go" id="go" style="width:100%">Ik heb dit echt nog nodig vandaag!</button><button class="no" id="no" style="width:100%;margin-top:8px">Laat maar</button>`;sh.classList.add('on');
+  $('no').onclick=()=>sh.classList.remove('on');
+  $('go').onclick=()=>{sh.classList.remove('on');tap(i,true)};
+}
+function tap(i,force=false){
   load();const t=I[i];
-  if(out(t)){render();return shake(g.children[i])}
+  if(out(t)&&!force){render();return need(i)}
   if(t.calm)return calm(t);
-  if(!t.ask)return send(i,'');
+  if(!t.ask)return send(i,'',force);
   let body='';
   if(t.ask==='choice')body=`<div class="ch"><button data-v="Thee" class="sel">Thee</button><button data-v="Koffie">Koffie</button></div>`;
   if(t.ask==='opt')body=`<label for="tx">Welk supplement? (mag leeg)</label><input id="tx" placeholder="Magnesium" maxlength="60" autocomplete="off">`;
@@ -181,29 +223,28 @@ function tap(i){
     if(t.ask==='choice')extra=sh.querySelector('.ch .sel').dataset.v;
     if(t.ask==='opt')extra=tx.value.trim();
     if(t.ask==='req'){extra=tx.value.trim();if(!extra){$('er').textContent='Schrijf eerst wat je wilt';return}}
-    sh.classList.remove('on');send(i,extra)};
+    sh.classList.remove('on');send(i,extra,force)};
 }
 
-async function send(i,extra){
+async function send(i,extra,force=false){
   const t=I[i];
-  S.used[t.id]=used(t)+1;save();render();
-  const title=t.ask==='choice'?`Kopje ${extra.toLowerCase()}`:t.own?extra:t.n+(extra?`: ${extra}`:'');
+  if(!force){S.used[t.id]=used(t)+1;save();render()}
+  const title=(t.ask==='choice'?`Kopje ${extra.toLowerCase()}`:t.own?extra:t.n+(extra?`: ${extra}`:''))+(force?' (echt nog nodig!)':'');
   const line=t.L[Math.floor(Math.random()*t.L.length)];
   const since=Math.floor(Date.now()/1000)-1;
   const sent=publish({title,message:line,tags:[t.tag],priority:4,actions:replyAction()});
   const rare=Math.random()<0.15,col=rare?RARE:CAP;ct.style.background=col;
   await show();
   await A(cp,[{transform:'translateY(-280px)'},{transform:'translateY(0)'}],{duration:500,easing:'cubic-bezier(.34,1.5,.64,1)'});
-  await A(cp,[{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:rare?620:400});
-  A(ct,[{transform:'none',opacity:1},{transform:'translate(-30px,-80px) rotate(-30deg)',opacity:0}],{duration:340,easing:'ease-out'});
-  A(cb,[{transform:'none',opacity:1},{transform:'translate(18px,90px) rotate(18deg)',opacity:0}],{duration:340,easing:'ease-in'});
-  cp.style.display=rm?'none':cp.style.display;
+  await A(cp,[{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:rare?620:400},[{opacity:1},{opacity:.85},{opacity:1}]);
+  A(ct,[{transform:'none',opacity:1},{transform:'translate(-30px,-80px) rotate(-30deg)',opacity:0}],{duration:340,easing:'ease-out'},[{opacity:1},{opacity:0}]);
+  A(cb,[{transform:'none',opacity:1},{transform:'translate(18px,90px) rotate(18deg)',opacity:0}],{duration:340,easing:'ease-in'},[{opacity:1},{opacity:0}]);
   hearts(col);
-  await card(`${t.f?`<div class="ph" style="background-image:url(${t.f})"></div>`:''}<div class="bd">${rare?'<span class="tag">Zeldzaam · met extra liefde</span>':''}<h2>${esc(title)}</h2><p>${esc(line)}</p>
+  await card(`<div class="ph" style="background:${t.bg}">${art(t)}</div><div class="bd">${rare?'<span class="tag">Zeldzaam · met extra liefde</span>':''}<h2>${esc(title)}</h2><p>${esc(line)}</p>
     ${GIPHY_KEY?`<div class="gl" id="gl">Gifje erbij?</div><div class="gif" id="gf"></div><div class="gs"><input id="q" placeholder="Zoek een gifje" aria-label="Zoek een gifje" enterkeyhint="search" autocomplete="off"></div><div class="by">Powered by GIPHY</div>`:''}
     <div class="st" id="st">Versturen…</div></div>`);
   try{await sent;status('','Verstuurd naar '+NAME);listenForReply(since,m=>status('ok',m))}
-  catch{S.used[t.id]=Math.max(0,used(t)-1);save();render();status('bad','Niet verstuurd. Heb je internet? Probeer het nog eens.')}
+  catch{if(!force){S.used[t.id]=Math.max(0,used(t)-1);save();render()}status('bad','Niet verstuurd. Heb je internet? Probeer het nog eens.')}
   if(GIPHY_KEY)gifs(t,title);
 }
 
@@ -219,7 +260,7 @@ async function gifs(t,title){
 
 async function calm(t){
   await show();cp.style.display='none';
-  await card(`<div class="ph" style="background-image:url(${t.f})"></div><div class="bd"><h2>Neem je tijd</h2><p>${NAME} weet dat je even rust nodig hebt.</p><div class="st" id="st">Versturen…</div></div>`);
+  await card(`<div class="ph" style="background:${t.bg}">${art(t)}</div><div class="bd"><h2>Neem je tijd</h2><p>${NAME} weet dat je even rust nodig hebt.</p><div class="st" id="st">Versturen…</div></div>`);
   try{await publish({title:'Even rust nodig',message:'Ze heeft even rust nodig. Geen verzoek, wel goed om te weten.',tags:[t.tag],priority:3});status('','Verstuurd')}
   catch{status('bad','Niet verstuurd. Probeer het nog eens.')}
 }
