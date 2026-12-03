@@ -23,7 +23,13 @@ body{font-family:'Instrument Sans',-apple-system,system-ui,sans-serif;color:var(
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
 h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:nowrap}
 .jk{all:unset;box-sizing:border-box;font-size:13px;font-weight:500;padding:0 12px;height:44px;display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:background .15s,transform .1s,opacity .2s}
-.jk:active{transform:scale(.97)}.jk.used{opacity:.4}
+.jk:active{transform:scale(.97)}.jk.used{opacity:.5}
+.jk{gap:8px;background:#F8E3DC;border-color:#F0CFC4}
+.bat{width:24px;height:13px;flex:none}
+.bat .lvl{fill:var(--accent);transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.18);animation:low 1.6s ease-in-out infinite;transition:transform .9s cubic-bezier(.3,.7,.3,1),fill .3s}
+.jk.used .bat .lvl,.jk.charge .bat .lvl{transform:none;fill:#3F9A5B;animation:none}
+.jk.used{background:transparent;border-color:var(--line)}
+@keyframes low{50%{opacity:.25}}
 .g{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:8px;min-height:0}
 .t{all:unset;box-sizing:border-box;position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--surface) center/cover;transition:transform .12s,opacity .2s,filter .2s}
 .t:active{transform:scale(.96)}
@@ -36,6 +42,9 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .t.op{filter:grayscale(.55);opacity:.7}
 #hp{all:unset;box-sizing:border-box;margin-top:12px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--accent);color:#fff;font-weight:500;font-size:16px;cursor:pointer;transition:transform .1s}
 #hp:active{transform:scale(.98)}
+#hp{gap:10px;font-weight:600;animation:sos 2.2s ease-out infinite}
+#hp .sos{font-size:11px;font-weight:700;letter-spacing:.08em;background:#fff;color:var(--accent);border-radius:6px;padding:3px 6px}
+@keyframes sos{0%{box-shadow:0 0 0 0 rgba(194,65,45,.5)}60%,100%{box-shadow:0 0 0 10px rgba(194,65,45,0)}}
 #ov{position:fixed;inset:0;background:rgba(28,27,26,.55);display:none;align-items:center;justify-content:center;z-index:4}
 .cap{position:relative;width:92px;height:92px}
 .cap div{position:absolute;left:0;width:92px;height:46px}
@@ -70,7 +79,7 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .go{background:var(--ink);color:#fff}.no{border:1px solid var(--line)}
 .err{color:#B42318;font-size:13px;margin-top:6px;min-height:16px}
 #toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);z-index:6;background:var(--ink);color:#fff;font-size:14px;padding:12px 14px;border-radius:12px;opacity:0;pointer-events:none;max-width:488px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){.t,#sh,#hp,.jk{transition:none}}
+@media (prefers-reduced-motion:reduce){.t,#sh,#hp,.jk{transition:none}#hp,.bat .lvl{animation:none!important}}
 
 /* kattenanimaties: rust op tegels, actie in de pop-up */
 svg.art [class]{transform-box:fill-box}/* niet op elementen met een transform-attribuut, die verschuiven dan */
@@ -156,9 +165,9 @@ svg.act .flag{transform-origin:0 50%;animation:wig 3s ease-in-out infinite}
 </head>
 <body>
 <div id="app">
-  <header><h1>Waar heb je zin in?</h1><button class="jk" id="jk">Zware dag refresh</button></header>
+  <header><h1>Wat heb je nodig?</h1><button class="jk" id="jk" aria-label="Zware dag refresh: vul alles weer aan"><svg class="bat" viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="23" y="4.5" width="2" height="5" rx="1" fill="currentColor"/><rect class="lvl" x="3" y="3" width="17" height="8" rx="1.5"/></svg><span>Zware dag?</span></button></header>
   <div class="g" id="g"></div>
-  <button id="hp">Ik heb je hulp nodig</button>
+  <button id="hp"><span class="sos" aria-hidden="true">SOS</span>Ik heb nu je hulp nodig, help!</button>
 </div>
 <div id="ov" role="dialog" aria-modal="true" aria-live="polite"><div class="cap" id="cp"><div class="ct" id="ctp"></div><div class="cb" id="cbt"></div></div><div id="cd"></div></div>
 <div id="sh" role="dialog" aria-modal="true"></div>
@@ -304,7 +313,7 @@ const pips=t=>!t.m?'<span>onbeperkt</span>':out(t)?`<span>${t.own?'morgen weer':
 function render(){
   g.innerHTML=I.map((t,i)=>`<button class="t ${t.own?'own':''} ${out(t)?'op':''}" data-i="${i}" style="background:${t.bg}">${art(t,out(t)?'sleep':'')}<span class="lb"><span class="nm">${t.n}</span><span class="pp">${pips(t)}</span></span></button>`).join('');
   g.querySelectorAll('.t').forEach(b=>b.onclick=()=>tap(+b.dataset.i));
-  $('jk').classList.toggle('used',S.joker);
+  $('jk').classList.toggle('used',S.joker);$('jk').lastChild.textContent=S.joker?'Opgeladen':'Zware dag?';
 }
 // with iOS 'Verminder beweging' every movement becomes a short fade instead of being skipped
 const FADE=[{opacity:0},{opacity:1}];
@@ -387,13 +396,14 @@ $('hp').onclick=async()=>{
   await show();cp.style.display='none';
   const since=Math.floor(Date.now()/1000)-1;
   await card(`<div class="bd"><h2>${NAME} wordt gewaarschuwd</h2><p>Dringende melding.</p><div class="st" id="st">Versturen…</div></div>`);
-  try{await publish({title:'Ik heb je hulp nodig',message:'Dringend: ze heeft je nu nodig.',tags:['rotating_light'],priority:5,actions:replyAction()});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(since,m=>status('ok',m))}
+  try{await publish({title:'Ik heb nu je hulp nodig, help!',message:'Dringend: ze heeft je nu nodig.',tags:['rotating_light'],priority:5,actions:replyAction()});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(since,m=>status('ok',m))}
   catch{status('bad','Niet verstuurd! Bel hem even.')}
 };
 
 $('jk').onclick=async()=>{
   load();if(S.joker){toast('De refresh is vandaag al gebruikt. Morgen weer.');return shake($('jk'))}
-  S.used={};S.joker=true;save();render();pop();
+  S.used={};S.joker=true;save();
+  $('jk').classList.add('charge');if(!rm)await new Promise(r=>setTimeout(r,900));$('jk').classList.remove('charge');render();pop();
   toast(`Alles staat weer vol. ${NAME} weet dat het een zware dag is.`);
   try{await publish({title:'Zware dag refresh',message:'Ze heeft alles weer aangevuld. Het is een zware dag, extra lief zijn vandaag.',tags:['sparkling_heart'],priority:4})}
   catch{toast(`Aangevuld, maar ${NAME} kreeg geen seintje (geen internet?)`)}
@@ -416,7 +426,7 @@ function preload(){
   if(rm)return Promise.resolve();
   const pl=document.createElement('div');pl.id='pl';pl.setAttribute('aria-hidden','true');
   const yarn=`<svg class="yarn" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="${RED}" stroke="${O}" stroke-width="2"/><path d="M4 8q6-4 12 2M5 13q6-3 10 1" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`;
-  pl.innerHTML='<p>De poesjes worden wakker…</p>'+I.map((t,i)=>`<div class="w ${i%2?'l':''} ${i%3===2?'hop':''}"><svg class="art act a-buiten" style="--d:-${(i*.41).toFixed(2)}s;width:${80*CATS[t.coat].s}px;height:${68*CATS[t.coat].s}px" viewBox="0 24 120 92">${cat(t.coat,i%3?'happy':'open')}</svg>${i%4===0?yarn:''}</div>`).join('');
+  pl.innerHTML='<p>De hulptroepen worden wakker…</p>'+I.map((t,i)=>`<div class="w ${i%2?'l':''} ${i%3===2?'hop':''}"><svg class="art act a-buiten" style="--d:-${(i*.41).toFixed(2)}s;width:${80*CATS[t.coat].s}px;height:${68*CATS[t.coat].s}px" viewBox="0 24 120 92">${cat(t.coat,i%3?'happy':'open')}</svg>${i%4===0?yarn:''}</div>`).join('');
   document.body.append(pl);
   const W=innerWidth,H=innerHeight,lane=(H-80)/12;
   [...pl.children].slice(1).forEach((w,i)=>{
