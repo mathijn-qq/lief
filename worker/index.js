@@ -20,11 +20,16 @@ export class Store extends DurableObject {
     msg.time=Math.max(now,(inbox.at(-1)?.time||0)+1);
     await this.ctx.storage.put('inbox',[...inbox,msg].slice(-PER_HOUR));
     for(const ws of this.ctx.getWebSockets())try{ws.send(JSON.stringify(msg))}catch{}
-    const subs=await this.get('subs',[]), text=JSON.stringify({title:msg.title,message:msg.message,time:msg.time});
+    const status=await this.pushAll('subs',{title:msg.title,message:msg.message,time:msg.time});
+    return {time:msg.time,phones:status.filter(s=>s>=200&&s<300).length,status};
+  }
+  // list: 'subs' = zijn telefoon, 'haar' = haar telefoon; opgezegde aanmeldingen gaan eruit
+  async pushAll(list,msg){
+    const subs=await this.get(list,[]), text=JSON.stringify(msg);
     const status=await Promise.all(subs.map(s=>this.push(s,text).catch(()=>0)));
     const gone=subs.filter((_,i)=>[404,410].includes(status[i])).map(s=>s.endpoint);
-    if(gone.length)await this.ctx.storage.put('subs',(await this.get('subs',[])).filter(s=>!gone.includes(s.endpoint)));
-    return {time:msg.time,phones:status.filter(s=>s>=200&&s<300).length,status};
+    if(gone.length)await this.ctx.storage.put(list,(await this.get(list,[])).filter(s=>!gone.includes(s.endpoint)));
+    return status;
   }
   async push(s,text){
     const r=await fetch(s.endpoint,{method:'POST',signal:AbortSignal.timeout(8000),body:await encrypt(text,s.keys),
@@ -32,12 +37,16 @@ export class Store extends DurableObject {
     if(!r.ok)console.error('push',r.status,(await r.text()).slice(0,200));
     return r.status;
   }
-  async subscribe(s){
-    const rest=(await this.get('subs',[])).filter(x=>x.endpoint!==s.endpoint);
-    await this.ctx.storage.put('subs',[...rest,s].slice(-3));
+  async subscribe(s,list){
+    const rest=(await this.get(list,[])).filter(x=>x.endpoint!==s.endpoint);
+    await this.ctx.storage.put(list,[...rest,s].slice(-3));
   }
   async inbox(since=0){return (await this.get('inbox',[])).filter(m=>m.time>since).slice(-KEEP)}
-  async setReply(text){await this.ctx.storage.put('reply',{text,time:Date.now()})}
+  async setReply(text){
+    const time=Date.now();
+    await this.ctx.storage.put('reply',{text,time});
+    await this.pushAll('haar',{title:text+'!',message:'Je hulptroep is onderweg.',time,url:'./'});
+  }
   getReply(){return this.get('reply',null)}
   async fetch(req){
     const [client,server]=Object.values(new WebSocketPair());
@@ -58,7 +67,14 @@ export default {async fetch(req,env){
     await store.setReply((await req.text()).slice(0,100)||'Komt eraan');
     return json({ok:true});
   }
+  if(route==='POST /subscribe'&&(is('APP_KEY')||is('ME_KEY'))){
+    const {endpoint,keys}=await body();
+    if(!PUSH_HOSTS.test(endpoint)||!str(keys?.p256dh,200)||!str(keys?.auth,100))return json({error:'onbekende pushdienst'},400);
+    await store.subscribe({endpoint,keys:{p256dh:keys.p256dh,auth:keys.auth}},is('ME_KEY')?'subs':'haar');
+    return json({ok:true});
+  }
   if(is('APP_KEY')){
+    if(route==='GET /vapid')return json({vapid:publicKey(JSON.parse(env.VAPID))});
     if(route==='GET /reply'){
       const r=await store.getReply();
       return json(r&&r.time>Number(url.searchParams.get('since'))?r:{text:null});
@@ -74,12 +90,6 @@ export default {async fetch(req,env){
   }
   if(is('ME_KEY')){
     if(route==='GET /inbox')return json({messages:await store.inbox(Date.now()-86400e3),vapid:publicKey(JSON.parse(env.VAPID))});
-    if(route==='POST /subscribe'){
-      const {endpoint,keys}=await body();
-      if(!PUSH_HOSTS.test(endpoint)||!str(keys?.p256dh,200)||!str(keys?.auth,100))return json({error:'onbekende pushdienst'},400);
-      await store.subscribe({endpoint,keys:{p256dh:keys.p256dh,auth:keys.auth}});
-      return json({ok:true});
-    }
     if(route==='POST /test')return json(await store.deliver({title:'Testmelding',message:'Het werkt. Zo ziet een verzoek eruit.',priority:3,gif:'',reply:''}));
     if(route==='GET /ws'&&req.headers.get('upgrade')==='websocket')return store.fetch(req);
   }

@@ -65,10 +65,8 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .st{margin-top:12px;font-size:13px;color:var(--muted)}
 .st.ok{color:#2F6B3A}.st.bad{color:#B42318}
 .h{position:absolute;pointer-events:none;font-size:16px}
-#cd .kom{display:flex;align-items:flex-end;padding:0 10px 12px;background:#FBE3E8;overflow:hidden}#cd .kom svg{width:25%;height:auto}#cd .kom .cat{transform:none}
+#cd .kom{position:relative;background:#FBE3E8;overflow:hidden}#cd .kom .ren{position:absolute;transform-origin:50% 100%;left:calc(50% - 85px);bottom:12px;width:170px;height:auto}
 #cd .kb{text-align:center}#cd .kb h2{font-weight:600;font-size:28px;line-height:1.15;margin-bottom:6px}#cd .kb .go{width:100%;margin-top:16px}
-@media (prefers-reduced-motion:no-preference){.kom svg{animation:kom 1s .15s cubic-bezier(.2,.8,.3,1) backwards}}
-@keyframes kom{from{transform:translateX(-340px)}}
 #sh{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-radius:16px 16px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);z-index:5;border-top:1px solid var(--line);max-width:520px;margin:0 auto}
 #sh.on{transform:none}
 #sh h2{font-weight:500;font-size:20px;margin:0 0 12px}
@@ -228,19 +226,50 @@ const eyes=(t,k)=>{const c=CATS[k],e=c.ec||O;
   if(t==='open'||t==='up'){const [a,b,y]=t==='open'?[51,69,55]:[52,70,53];
     return [a,b].map(x=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${e}"/>${c.ec?`<circle cx="${x}" cy="${y}" r="1.5" fill="${O}" stroke="none"/>`:''}<circle cx="${x+1.2}" cy="${y-1.2}" r="1.1" fill="#fff" stroke="none"/>`).join('')}
   return `<path d="${t==='happy'?'M47 57q4-5 8 0M65 57q4-5 8 0':'M47 55q4 4 8 0M65 55q4 4 8 0'}" fill="none" stroke="${e}"/>`};
-function cat(k,ey='open',paws=true){const c=CATS[k],f=c.f,L=c.side==='l',p=c.p;
- const earL=p&&L?p:f, earR=p&&!L?p:f;
- return `<g class="cat" ${S2}>
- <ellipse cx="60" cy="111" rx="34" ry="4" fill="#000" opacity=".06" stroke="none"/>
- <g class="tail"><path d="M38 98C18 96 16 74 27 70" fill="none" stroke-width="9"/><path d="M38 98C18 96 16 74 27 70" fill="none" stroke="${c.tail}" stroke-width="4.6"/></g>
- <g class="body"><ellipse cx="60" cy="90" rx="25" ry="20" fill="${f}"/>${p?`<path d="${L?'M38.3 100A25 20 0 0 1 51.4 71.2Q50 88 38.3 100Z':'M81.7 100A25 20 0 0 0 68.6 71.2Q70 88 81.7 100Z'}" fill="${p}" stroke="none"/><ellipse cx="60" cy="90" rx="25" ry="20" fill="none"/>`:''}${c.tux?`<ellipse cx="60" cy="94" rx="13" ry="13" fill="#FBF7F1" stroke="none"/>`:`<ellipse cx="60" cy="95" rx="12" ry="10" fill="#fff" opacity=".55" stroke="none"/>`}</g>
- <g class="head"><path d="M39 50 41 28 56 40Z" fill="${earL}"/><path d="M81 50 79 28 64 40Z" fill="${earR}"/>
+function catHead(k,ey){const c=CATS[k],f=c.f,L=c.side==='l',p=c.p,earL=p&&L?p:f,earR=p&&!L?p:f;
+ return `<g class="head"><path d="M39 50 41 28 56 40Z" fill="${earL}"/><path d="M81 50 79 28 64 40Z" fill="${earR}"/>
  <path d="M43 44 44 33 51 39Z" fill="${PINK}" stroke="none"/><path d="M77 44 76 33 69 39Z" fill="${PINK}" stroke="none"/>
  <ellipse cx="60" cy="56" rx="25" ry="20" fill="${f}"/>${p?`<path d="${L?'M36.5 49.2A25 20 0 0 1 68.6 37.2Q56 50 36.5 49.2Z':'M83.5 49.2A25 20 0 0 0 51.4 37.2Q64 50 83.5 49.2Z'}" fill="${p}" stroke="none"/><ellipse cx="60" cy="56" rx="25" ry="20" fill="none"/>`:''}${c.tux?`<ellipse cx="60" cy="64" rx="9.5" ry="6.5" fill="#FBF7F1" stroke="none"/>`:''}
  <g class="eyes ${ey}">${eyes(ey,k)}</g>
  <path d="M58 61h4l-2 2.6z" fill="#E77F8F" stroke="none"/><path class="mouth" d="M60 63.6q-2.5 3-5 1M60 63.6q2.5 3 5 1" fill="none" stroke-width="1.6"/>
- <ellipse cx="45" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/><ellipse cx="75" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/></g>
+ <ellipse cx="45" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/><ellipse cx="75" cy="62" rx="4" ry="2.4" fill="${PINK}" opacity=".7" stroke="none"/></g>`}
+function cat(k,ey='open',paws=true){const c=CATS[k],f=c.f,L=c.side==='l',p=c.p;
+ return `<g class="cat" ${S2}>
+ <ellipse cx="60" cy="111" rx="34" ry="4" fill="#000" opacity=".06" stroke="none"/>
+ <g class="tail"><path d="M38 98C18 96 16 74 27 70" fill="none" stroke-width="9"/><path d="M38 98C18 96 16 74 27 70" fill="none" stroke="${c.tail}" stroke-width="4.6"/></g>
+ <g class="body"><ellipse cx="60" cy="90" rx="25" ry="20" fill="${f}"/>${p?`<path d="${L?'M38.3 100A25 20 0 0 1 51.4 71.2Q50 88 38.3 100Z':'M81.7 100A25 20 0 0 0 68.6 71.2Q70 88 81.7 100Z'}" fill="${p}" stroke="none"/><ellipse cx="60" cy="90" rx="25" ry="20" fill="none"/>`:''}${c.tux?`<ellipse cx="60" cy="94" rx="13" ry="13" fill="#FBF7F1" stroke="none"/>`:`<ellipse cx="60" cy="95" rx="12" ry="10" fill="#fff" opacity=".55" stroke="none"/>`}</g>
+ ${catHead(k,ey)}
  ${paws?`<ellipse class="paw pl" cx="51" cy="108" rx="6" ry="4" fill="${c.paw}"/><ellipse class="paw pr" cx="69" cy="108" rx="6" ry="4" fill="${c.paw}"/>`:''}</g>`}
+// rennende kat van opzij, 8 houdingen per sprong: ineen, afzet, los, strek, strek, daal, land, bijtrekken
+// h heup, m rug, c borst, k hoofd [x,y,draai], a/A achterpoten, v/V voorpoten (hoofdletter = verste kant), t staartpunt
+const RUN=[
+ {h:[52,74],m:[76,48],c:[98,76],k:[116,68,8],a:[84,95],A:[74,95],v:[72,95],V:[84,93],t:[12,66]},
+ {h:[50,72],m:[76,52],c:[104,62],k:[124,52,-3],a:[56,95],A:[48,95],v:[108,86],V:[116,83],t:[10,80]},
+ {h:[50,66],m:[78,46],c:[108,48],k:[128,38,-8],a:[38,95],A:[30,94],v:[122,74],V:[130,69],t:[12,84]},
+ {h:[50,54],m:[80,38],c:[112,44],k:[133,35,-5],a:[24,78],A:[17,71],v:[142,66],V:[149,59],t:[8,58]},
+ {h:[48,50],m:[80,36],c:[113,47],k:[134,40,0],a:[20,72],A:[13,64],v:[146,70],V:[152,62],t:[6,48]},
+ {h:[50,51],m:[82,38],c:[112,54],k:[133,48,5],a:[26,74],A:[19,67],v:[145,80],V:[151,73],t:[8,42]},
+ {h:[52,52],m:[80,42],c:[108,66],k:[128,59,11],a:[42,80],A:[33,75],v:[134,95],V:[143,93],t:[14,38]},
+ {h:[52,60],m:[76,42],c:[102,72],k:[121,64,10],a:[62,88],A:[52,85],v:[110,95],V:[121,95],t:[12,50]}];
+function runner(k){const c=CATS[k],P=rm?[RUN[4]]:RUN,T='dur=".8s" repeatCount="indefinite"',n=v=>+v.toFixed(1);
+ const mv=(at,f)=>rm?'':`<animate attributeName="${at}" ${T} values="${[...P,P[0]].map(f).join(';')}"/>`;
+ const path=(f,o)=>`<path d="${f(P[0])}" fill="none" ${o}>${mv('d',f)}</path>`;
+ // poot van poot naar lijf; de knie buigt meer naarmate de poot dichterbij is
+ const leg=(foot,hip,dir)=>q=>{const [x,y]=q[foot],[X,Y]=q[hip],b=Math.sqrt(Math.max(0,1500-(x-X)**2-(y-Y)**2))*.45*dir;return `M${x} ${y}Q${n((x+X)/2+b)} ${n((y+Y)/2+3)} ${X} ${Y+3}`};
+ const spine=d=>q=>`M${q.h[0]} ${q.h[1]+d}Q${q.m[0]} ${q.m[1]+d} ${q.c[0]} ${q.c[1]+d}`;
+ const tail=q=>`M${q.h[0]-8} ${q.h[1]-4}Q${n((q.h[0]+q.t[0])/2-4)} ${q.h[1]-16} ${q.t[0]} ${q.t[1]}`;
+ const line=(f,w,col)=>path(f,`stroke="${O}" stroke-width="${w+4.4}"`)+path(f,`stroke="${col}" stroke-width="${w}"`);
+ const paw=f=>path(f,`stroke="${c.paw}" stroke-width="7.5" pathLength="100" stroke-dasharray="14 200"`);
+ const far=[leg('A','h',1),leg('V','c',-1)],near=[leg('a','h',1),leg('v','c',-1)],B=spine(0),col=[c.p||c.f,c.f];
+ const hd=q=>`${q.k[0]} ${q.k[1]}`,sh=q=>n(46-(95-Math.max(q.a[1],q.v[1]))*.7);
+ return `<svg class="ren" viewBox="0 4 164 104" aria-hidden="true"><g ${S2}>
+ <ellipse cx="82" cy="101" rx="${sh(P[0])}" ry="3.2" fill="#000" opacity=".12" stroke="none">${mv('rx',sh)}</ellipse>
+ ${line(tail,5,c.tail)}${far.map((f,i)=>line(f,7.5,col[i])+paw(f)).join('')}
+ ${near.map(f=>path(f,`stroke="${O}" stroke-width="11.9"`)).join('')}${path(B,`stroke="${O}" stroke-width="34.4"`)}
+ ${path(B,`stroke="${c.f}" stroke-width="30"`)}${c.p?path(B,`stroke="${c.p}" stroke-width="30" pathLength="100" stroke-dasharray="26 200"`):''}
+ ${path(spine(8),`stroke="#fff" opacity="${c.tux?.95:.45}" stroke-width="11" pathLength="100" stroke-dasharray="50 200" stroke-dashoffset="-38"`)}
+ ${near.map((f,i)=>path(f,`stroke="${col[i]}" stroke-width="7.5"`)+paw(f)).join('')}
+ <g transform="translate(${hd(P[0])})">${rm?'':`<animateTransform attributeName="transform" type="translate" ${T} values="${[...P,P[0]].map(hd).join(';')}"/>`}<g>${rm?'':`<animateTransform attributeName="transform" type="rotate" ${T} values="${[...P,P[0]].map(q=>q.k[2]).join(';')}"/>`}<g transform="scale(.82) translate(-60 -56)">${catHead(k,'open')}</g></g></g></g></svg>`}
 // opgerold slapende kat, voor kaartjes die op zijn voor vandaag
 function sleepCat(k){const c=CATS[k],f=c.f,p=c.p,e=c.ec||O;return `<g class="cat" ${S2}>
  <ellipse cx="62" cy="112" rx="42" ry="4" fill="#000" opacity=".06" stroke="none"/>
@@ -328,6 +357,24 @@ function listenForReply(since){
   const id=pollTimer=setInterval(check,3000);check();
 }
 
+// ---- melding als de app dicht is ----
+async function subscribe(){
+  await navigator.serviceWorker.register('sw.js');
+  const reg=await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:(await api('/vapid')).vapid});
+  await api('/subscribe',{method:'POST',body:JSON.stringify(sub)});
+}
+const canPush=()=>'PushManager' in window&&'Notification' in window;
+// onder een verstuurd verzoek, zolang ze nog niet gekozen heeft
+function offerPush(){
+  const s=$('st');if(!s||!canPush()||Notification.permission!=='default')return;
+  s.insertAdjacentHTML('afterend','<button class="go" id="mp" style="width:100%;margin-top:12px">Geef me een seintje als hij antwoordt</button>');
+  $('mp').onclick=async e=>{e.stopPropagation();const b=e.currentTarget;
+    if(await Notification.requestPermission()!=='granted')return b.remove();
+    b.textContent='Aanzetten…';
+    try{await subscribe();b.textContent='Meldingen staan aan'}catch{b.textContent='Niet gelukt, open de app opnieuw'}};
+}
+
 // ---- GIPHY ----
 async function giphy(q){
   if(!GIPHY_KEY)return [];
@@ -398,7 +445,7 @@ async function send(i,extra,force=false){
   await card(`<div class="ph" style="background:${t.bg}">${art(t,'act')}</div><div class="bd">${rare?'<span class="tag">Zeldzaam · met extra liefde</span>':''}<h2>${esc(title)}</h2><p>${esc(line)}</p>
     ${GIPHY_KEY?`<div class="gl" id="gl">Gifje erbij?</div><div class="gif" id="gf"></div><div class="gs"><input id="q" placeholder="Zoek een gifje" aria-label="Zoek een gifje" enterkeyhint="search" autocomplete="off"></div><div class="by">Powered by GIPHY</div>`:''}
     <div class="st" id="st">Versturen…</div></div>`);
-  try{const {time}=await sent;status('','Verstuurd naar '+NAME);listenForReply(time)}
+  try{const {time}=await sent;status('','Verstuurd naar '+NAME);listenForReply(time);offerPush()}
   catch{if(!force){S.used[t.id]=Math.max(0,used(t)-1);save();render()}status('bad','Niet verstuurd. Probeer het nog eens, of app hem even.')}
   if(GIPHY_KEY)gifs(t,title);
 }
@@ -420,17 +467,27 @@ async function calm(t){
   catch{status('bad','Niet verstuurd. Probeer het nog eens.')}
 }
 
-// zijn antwoord: een eigen kaart met alle vier de poezen, blijft staan tot ze tikt
+// zijn antwoord: een eigen kaart waar telkens een andere poes doorheen rent, blijft staan tot ze tikt
 async function coming(text,time){
   await show();cp.style.display='none';hearts(CAP);
   const t=time?new Date(time).toLocaleTimeString('nl',{hour:'2-digit',minute:'2-digit'}):'';
-  await card(`<div class="ph kom">${Object.keys(CATS).map((k,i)=>`<svg class="art act a-buiten" style="--d:-${i*.4}s" viewBox="12 24 78 92" aria-hidden="true">${cat(k,'happy')}</svg>`).join('')}</div><div class="bd kb"><h2>${esc(text)}!</h2>${t?`<p>Antwoord van ${t}</p>`:''}<button class="go">Fijn!</button></div>`);
+  const done=card(`<div class="ph kom" id="kom"></div><div class="bd kb"><h2>${esc(text)}!</h2>${t?`<p>Antwoord van ${t}</p>`:''}<button class="go">Fijn!</button></div>`);
+  runners($('kom'));await done;
+}
+async function runners(box){
+  while(box.isConnected&&ov.style.display!=='none'){
+    const rest=Object.keys(CATS).filter(k=>k!==localStorage.getItem('kat')),k=rest[Math.floor(Math.random()*rest.length)];
+    localStorage.setItem('kat',k);box.innerHTML=runner(k);
+    if(rm)return; // verminder beweging: één poes, stil in de sprong
+    const el=box.firstChild,s=CATS[k].s,d=box.clientWidth/2+90;
+    await el.animate([{transform:`translateX(${-d}px) scale(${s})`},{transform:`translateX(${d}px) scale(${s})`}],{duration:2300,delay:150,fill:'both'}).finished;
+  }
 }
 
 $('hp').onclick=async()=>{
   await show();cp.style.display='none';
   await card(`<div class="bd"><h2>${NAME} wordt gewaarschuwd</h2><p>Dringende melding.</p><div class="st" id="st">Versturen…</div></div>`);
-  try{const {time}=await publish({title:'Ik heb nu je hulp nodig, help!',message:'Dringend: ze heeft je nu nodig.',priority:5,reply:true});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(time)}
+  try{const {time}=await publish({title:'Ik heb nu je hulp nodig, help!',message:'Dringend: ze heeft je nu nodig.',priority:5,reply:true});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(time);offerPush()}
   catch{status('bad','Niet verstuurd! Bel hem even.')}
 };
 
@@ -481,7 +538,7 @@ function roll(delay){
     {duration:3500+Math.random()*1500,delay,easing:'ease-in-out',fill:'both'}).finished.then(()=>b.remove());
 }
 function balls(){setTimeout(()=>{if(!document.hidden){roll(0);if(Math.random()<.2)roll(600+Math.random()*900)}balls()},10000+Math.random()*20000)}
-load();render();preload().then(()=>{pop();if(!rm)balls();if(!localStorage.getItem('liefkey'))pair();listenForReply()});
+load();render();preload().then(()=>{pop();if(!rm)balls();if(!localStorage.getItem('liefkey'))pair();else if(canPush()&&Notification.permission==='granted')subscribe().catch(()=>{});listenForReply()});
 </script>
 </body>
 </html>
