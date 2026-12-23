@@ -251,8 +251,8 @@ const RUN=[
  {h:[50,51],m:[82,38],c:[112,54],k:[133,48,5],a:[26,74],A:[19,67],v:[145,80],V:[151,73],t:[8,42]},
  {h:[52,52],m:[80,42],c:[108,66],k:[128,59,11],a:[42,80],A:[33,75],v:[134,95],V:[143,93],t:[14,38]},
  {h:[52,60],m:[76,42],c:[102,72],k:[121,64,10],a:[62,88],A:[52,85],v:[110,95],V:[121,95],t:[12,50]}];
-function runner(k){const c=CATS[k],P=rm?[RUN[4]]:RUN,T='dur=".8s" repeatCount="indefinite"',n=v=>+v.toFixed(1);
- const mv=(at,f)=>rm?'':`<animate attributeName="${at}" ${T} values="${[...P,P[0]].map(f).join(';')}"/>`;
+function runner(k){const c=CATS[k],P=RUN,T='dur=".8s" repeatCount="indefinite"',n=v=>+v.toFixed(1);
+ const mv=(at,f)=>`<animate attributeName="${at}" ${T} values="${[...P,P[0]].map(f).join(';')}"/>`;
  const path=(f,o)=>`<path d="${f(P[0])}" fill="none" ${o}>${mv('d',f)}</path>`;
  // poot van poot naar lijf; de knie buigt meer naarmate de poot dichterbij is
  const leg=(foot,hip,dir)=>q=>{const [x,y]=q[foot],[X,Y]=q[hip],b=Math.sqrt(Math.max(0,1500-(x-X)**2-(y-Y)**2))*.45*dir;return `M${x} ${y}Q${n((x+X)/2+b)} ${n((y+Y)/2+3)} ${X} ${Y+3}`};
@@ -269,7 +269,7 @@ function runner(k){const c=CATS[k],P=rm?[RUN[4]]:RUN,T='dur=".8s" repeatCount="i
  ${path(B,`stroke="${c.f}" stroke-width="30"`)}${c.p?path(B,`stroke="${c.p}" stroke-width="30" pathLength="100" stroke-dasharray="26 200"`):''}
  ${path(spine(8),`stroke="#fff" opacity="${c.tux?.95:.45}" stroke-width="11" pathLength="100" stroke-dasharray="50 200" stroke-dashoffset="-38"`)}
  ${near.map((f,i)=>path(f,`stroke="${col[i]}" stroke-width="7.5"`)+paw(f)).join('')}
- <g transform="translate(${hd(P[0])})">${rm?'':`<animateTransform attributeName="transform" type="translate" ${T} values="${[...P,P[0]].map(hd).join(';')}"/>`}<g>${rm?'':`<animateTransform attributeName="transform" type="rotate" ${T} values="${[...P,P[0]].map(q=>q.k[2]).join(';')}"/>`}<g transform="scale(.82) translate(-60 -56)">${catHead(k,'open')}</g></g></g></g></svg>`}
+ <g transform="translate(${hd(P[0])})"><animateTransform attributeName="transform" type="translate" ${T} values="${[...P,P[0]].map(hd).join(';')}"/><g><animateTransform attributeName="transform" type="rotate" ${T} values="${[...P,P[0]].map(q=>q.k[2]).join(';')}"/><g transform="scale(.82) translate(-60 -56)">${catHead(k,'open')}</g></g></g></g></svg>`}
 // opgerold slapende kat, voor kaartjes die op zijn voor vandaag
 function sleepCat(k){const c=CATS[k],f=c.f,p=c.p,e=c.ec||O;return `<g class="cat" ${S2}>
  <ellipse cx="62" cy="112" rx="42" ry="4" fill="#000" opacity=".06" stroke="none"/>
@@ -474,11 +474,11 @@ async function coming(text,time){
   const done=card(`<div class="ph kom" id="kom"></div><div class="bd kb"><h2>${esc(text)}!</h2>${t?`<p>Antwoord van ${t}</p>`:''}<button class="go">Fijn!</button></div>`);
   runners($('kom'));await done;
 }
+// rent bewust ook bij 'Verminder beweging': klein vlak, en 'Fijn!' stopt het
 async function runners(box){
   while(box.isConnected&&ov.style.display!=='none'){
     const rest=Object.keys(CATS).filter(k=>k!==localStorage.getItem('kat')),k=rest[Math.floor(Math.random()*rest.length)];
     localStorage.setItem('kat',k);box.innerHTML=runner(k);
-    if(rm)return; // verminder beweging: één poes, stil in de sprong
     const el=box.firstChild,s=CATS[k].s,d=box.clientWidth/2+90;
     await el.animate([{transform:`translateX(${-d}px) scale(${s})`},{transform:`translateX(${d}px) scale(${s})`}],{duration:2300,delay:150,fill:'both'}).finished;
   }
