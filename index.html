@@ -65,6 +65,10 @@ h1{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0;white-space:now
 .st{margin-top:12px;font-size:13px;color:var(--muted)}
 .st.ok{color:#2F6B3A}.st.bad{color:#B42318}
 .h{position:absolute;pointer-events:none;font-size:16px}
+#cd .kom{display:flex;align-items:flex-end;padding:0 10px 12px;background:#FBE3E8;overflow:hidden}#cd .kom svg{width:25%;height:auto}#cd .kom .cat{transform:none}
+#cd .kb{text-align:center}#cd .kb h2{font-weight:600;font-size:28px;line-height:1.15;margin-bottom:6px}#cd .kb .go{width:100%;margin-top:16px}
+@media (prefers-reduced-motion:no-preference){.kom svg{animation:kom 1s .15s cubic-bezier(.2,.8,.3,1) backwards}}
+@keyframes kom{from{transform:translateX(-340px)}}
 #sh{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-radius:16px 16px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);z-index:5;border-top:1px solid var(--line);max-width:520px;margin:0 auto}
 #sh.on{transform:none}
 #sh h2{font-weight:500;font-size:20px;margin:0 0 12px}
@@ -309,13 +313,19 @@ async function api(path,opt={}){
   return r.json();
 }
 const publish=msg=>api('/send',{method:'POST',body:JSON.stringify(msg)});
+// wacht = tijd van haar laatste verzoek; blijft bewaard, dus het antwoord komt ook als ze de kaart sluit of de app later opent
 let pollTimer=null;
-function listenForReply(since,onReply){
-  clearInterval(pollTimer);let n=0;
-  pollTimer=setInterval(async()=>{
-    if(++n>60||ov.style.display==='none'){clearInterval(pollTimer);return} // max 3 min, stops when the card closes
-    try{const {text}=await api('/reply?since='+since);if(text){clearInterval(pollTimer);onReply(text)}}catch{}
-  },3000);
+const pausePoll=()=>{clearInterval(pollTimer);pollTimer=null};
+function listenForReply(since){
+  if(since)localStorage.setItem('wacht',since);
+  pausePoll();
+  const w=+localStorage.getItem('wacht');if(!w)return;
+  const check=async()=>{
+    if(Date.now()-w>2*3600e3)return pausePoll(); // na 2 uur is 'komt eraan' geen nieuws meer
+    if(document.hidden||sh.classList.contains('on'))return;
+    try{const {text,time}=await api('/reply?since='+w);if(text&&pollTimer===id){localStorage.removeItem('wacht');coming(text,time)}}catch{}
+  };
+  const id=pollTimer=setInterval(check,3000);check();
 }
 
 // ---- GIPHY ----
@@ -340,7 +350,7 @@ const A=(el,k,o,soft=FADE)=>el.animate(rm?soft:k,Object.assign({fill:'forwards'}
 function pop(){g.querySelectorAll('.t').forEach((b,k)=>b.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}].map(f=>rm?{opacity:f.opacity}:f),{duration:320,delay:k*30,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
 function hearts(c){for(let k=0;k<10;k++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.color=c;ov.appendChild(h);const a=Math.random()*6.28,r=80+Math.random()*60;h.animate(rm?[{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`,opacity:0},{opacity:1,offset:.3},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`,opacity:0}]:[{transform:'translate(0,0) scale(.5)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1.1)`,opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)'}).finished.then(()=>h.remove())}}
 function card(html){cd.innerHTML=html;cd.style.opacity=1;return A(cd,[{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:380,easing:'cubic-bezier(.34,1.4,.64,1)'})}
-function show(){ov.style.display='flex';cp.style.display='block';[cp,ct,cb,cd].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));cd.style.opacity=0;return A(ov,[{opacity:0},{opacity:1}],{duration:180})}
+function show(){pausePoll();ov.style.display='flex';cp.style.display='block';[cp,ct,cb,cd].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));cd.style.opacity=0;return A(ov,[{opacity:0},{opacity:1}],{duration:180})}
 function shake(el){if(!rm)el.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260})}
 function toast(msg){const t=$('toast');t.textContent=msg;if(rm){t.style.opacity=1;setTimeout(()=>t.style.opacity=0,3500);return}t.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none',offset:.1},{opacity:1,transform:'none',offset:.88},{opacity:0,transform:'translateY(-8px)'}],{duration:3800,fill:'forwards'})}
 function status(cls,txt){const s=$('st');if(s){s.className='st '+cls;s.textContent=txt}}
@@ -388,7 +398,7 @@ async function send(i,extra,force=false){
   await card(`<div class="ph" style="background:${t.bg}">${art(t,'act')}</div><div class="bd">${rare?'<span class="tag">Zeldzaam · met extra liefde</span>':''}<h2>${esc(title)}</h2><p>${esc(line)}</p>
     ${GIPHY_KEY?`<div class="gl" id="gl">Gifje erbij?</div><div class="gif" id="gf"></div><div class="gs"><input id="q" placeholder="Zoek een gifje" aria-label="Zoek een gifje" enterkeyhint="search" autocomplete="off"></div><div class="by">Powered by GIPHY</div>`:''}
     <div class="st" id="st">Versturen…</div></div>`);
-  try{const {time}=await sent;status('','Verstuurd naar '+NAME);listenForReply(time,m=>status('ok',m))}
+  try{const {time}=await sent;status('','Verstuurd naar '+NAME);listenForReply(time)}
   catch{if(!force){S.used[t.id]=Math.max(0,used(t)-1);save();render()}status('bad','Niet verstuurd. Probeer het nog eens, of app hem even.')}
   if(GIPHY_KEY)gifs(t,title);
 }
@@ -410,10 +420,17 @@ async function calm(t){
   catch{status('bad','Niet verstuurd. Probeer het nog eens.')}
 }
 
+// zijn antwoord: een eigen kaart met alle vier de poezen, blijft staan tot ze tikt
+async function coming(text,time){
+  await show();cp.style.display='none';hearts(CAP);
+  const t=time?new Date(time).toLocaleTimeString('nl',{hour:'2-digit',minute:'2-digit'}):'';
+  await card(`<div class="ph kom">${Object.keys(CATS).map((k,i)=>`<svg class="art act a-buiten" style="--d:-${i*.4}s" viewBox="12 24 78 92" aria-hidden="true">${cat(k,'happy')}</svg>`).join('')}</div><div class="bd kb"><h2>${esc(text)}!</h2>${t?`<p>Antwoord van ${t}</p>`:''}<button class="go">Fijn!</button></div>`);
+}
+
 $('hp').onclick=async()=>{
   await show();cp.style.display='none';
   await card(`<div class="bd"><h2>${NAME} wordt gewaarschuwd</h2><p>Dringende melding.</p><div class="st" id="st">Versturen…</div></div>`);
-  try{const {time}=await publish({title:'Ik heb nu je hulp nodig, help!',message:'Dringend: ze heeft je nu nodig.',priority:5,reply:true});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(time,m=>status('ok',m))}
+  try{const {time}=await publish({title:'Ik heb nu je hulp nodig, help!',message:'Dringend: ze heeft je nu nodig.',priority:5,reply:true});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(time)}
   catch{status('bad','Niet verstuurd! Bel hem even.')}
 };
 
@@ -428,8 +445,8 @@ $('jk').onclick=async()=>{
 
 ov.onclick=e=>{if(e.target===ov||e.target===cp)close()};
 cd.onclick=e=>{if(!e.target.closest('.gif,.gs,.by'))close()};
-function close(){ov.style.display='none';clearInterval(pollTimer)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();render()}});
+function close(){ov.style.display='none';listenForReply()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();render();if(!pollTimer&&ov.style.display!=='flex')listenForReply()}});
 
 // self-check, open with #test: the day starts at RESET_HOUR
 if(location.hash==='#test'){const b=new Date(2026,0,2,RESET_HOUR,0,0).getTime();
@@ -464,7 +481,7 @@ function roll(delay){
     {duration:3500+Math.random()*1500,delay,easing:'ease-in-out',fill:'both'}).finished.then(()=>b.remove());
 }
 function balls(){setTimeout(()=>{if(!document.hidden){roll(0);if(Math.random()<.2)roll(600+Math.random()*900)}balls()},10000+Math.random()*20000)}
-load();render();preload().then(()=>{pop();if(!rm)balls();if(!localStorage.getItem('liefkey'))pair()});
+load();render();preload().then(()=>{pop();if(!rm)balls();if(!localStorage.getItem('liefkey'))pair();listenForReply()});
 </script>
 </body>
 </html>

@@ -61,7 +61,7 @@ export default {async fetch(req,env){
   if(is('APP_KEY')){
     if(route==='GET /reply'){
       const r=await store.getReply();
-      return json({text:r&&r.time>Number(url.searchParams.get('since'))?r.text:null});
+      return json(r&&r.time>Number(url.searchParams.get('since'))?r:{text:null});
     }
     if(route==='POST /send'){
       const m=await body(), title=str(m.title,200);
