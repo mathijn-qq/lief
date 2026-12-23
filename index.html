@@ -184,25 +184,24 @@ svg.act.a-massage .b .head{animation:bob 1.1s ease-in-out infinite}
 <div id="toast" role="status"></div>
 <script>
 /* ===== Instellingen: hier pas je alles aan ===== */
-const TOPIC = 'hulp-99fa90bc00ddc1c6f187';      // geheim kanaal: verzoeken naar Mathijn
-const REPLY = TOPIC + '-terug';                  // kanaal voor "Komt eraan" terug naar haar
+const API = 'https://lief.hulptroepen.workers.dev'; // tussenstation (worker/), stuurt door naar ntfy; kanaal en sleutel staan niet in de code
 const NAME = 'Mathijn';
 const GIPHY_KEY = '';                            // eigen sleutel van developers.giphy.com; leeg = geen gifjes
 const RESET_HOUR = 4;                            // de dag begint om 04:00
 // bg = achtergrondkleur van de kattentekening; de tekening zelf staat in ART hieronder
 const I = [
- {id:'knuffel', coat:'rood', n:'Knuffel', m:0, bg:'#FBE3E8', tag:'hugging_face', gif:'cat hug', L:['Armen staan al open','Eentje van minstens tien tellen']},
- {id:'kruik', coat:'witzwart', n:'Kruik', m:3, bg:'#FCE5D6', tag:'fire', gif:'cozy cat', L:['Waterkoker staat aan','Warme voetjes komen eraan']},
- {id:'thee', coat:'tuxedo', n:'Thee of koffie', m:3, bg:'#E3F1EA', tag:'tea', gif:'cat tea', ask:'choice', L:['Wordt gezet','Met een koekje erbij, misschien']},
- {id:'chocola', coat:'witrood', n:'Chocola', m:1, bg:'#F3E6DA', tag:'chocolate_bar', gif:'chocolate cute', L:['Het laatste stukje is voor jou','Chocola onderweg']},
- {id:'snack', coat:'tuxedo', n:'Snack', m:2, bg:'#FFF1CC', tag:'popcorn', gif:'cat snack', L:['Even in de kast kijken','Iets lekkers komt eraan']},
- {id:'massage', coat:'rood', n:'Massage', m:1, bg:'#ECE6FA', tag:'raised_hands', gif:'cat massage', L:['Handen worden warm gewreven','Schouders of voetjes?']},
- {id:'kijken', coat:'tuxedo', n:'Samen kijken', m:1, bg:'#E2ECF8', tag:'tv', gif:'cat watching tv', L:['Bank, dekentje, afstandsbediening','Jij mag kiezen']},
- {id:'buiten', coat:'witrood', n:'Naar buiten', m:1, bg:'#E5F2DC', tag:'evergreen_tree', gif:'cat walk', L:['Jas aan, frisse lucht','Rondje om het blok?']},
- {id:'bed', coat:'witzwart', n:'Kom naar bed', m:0, bg:'#E4E2F5', tag:'bed', gif:'sleepy cat', L:['Lampje uit, ik kom eraan','Nog even tandenpoetsen']},
- {id:'supplement', coat:'witzwart', n:'Supplementen', m:0, bg:'#DFF2EE', tag:'pill', gif:'cat vitamins', ask:'opt', L:['Komt eraan, met een glas water']},
- {id:'rust', coat:'rood', n:'Even rust', m:0, bg:'#E8F1E1', tag:'leaves', calm:true},
- {id:'zelf', coat:'witrood', n:'Zelf invullen', m:1, bg:'#F5EFE6', own:true, tag:'love_letter', gif:'cat love', ask:'req', L:['Wens is genoteerd']}
+ {id:'knuffel', coat:'rood', n:'Knuffel', m:0, bg:'#FBE3E8', gif:'cat hug', L:['Armen staan al open','Eentje van minstens tien tellen']},
+ {id:'kruik', coat:'witzwart', n:'Kruik', m:3, bg:'#FCE5D6', gif:'cozy cat', L:['Waterkoker staat aan','Warme voetjes komen eraan']},
+ {id:'thee', coat:'tuxedo', n:'Thee of koffie', m:3, bg:'#E3F1EA', gif:'cat tea', ask:'choice', L:['Wordt gezet','Met een koekje erbij, misschien']},
+ {id:'chocola', coat:'witrood', n:'Chocola', m:1, bg:'#F3E6DA', gif:'chocolate cute', L:['Het laatste stukje is voor jou','Chocola onderweg']},
+ {id:'snack', coat:'tuxedo', n:'Snack', m:2, bg:'#FFF1CC', gif:'cat snack', L:['Even in de kast kijken','Iets lekkers komt eraan']},
+ {id:'massage', coat:'rood', n:'Massage', m:1, bg:'#ECE6FA', gif:'cat massage', L:['Handen worden warm gewreven','Schouders of voetjes?']},
+ {id:'kijken', coat:'tuxedo', n:'Samen kijken', m:1, bg:'#E2ECF8', gif:'cat watching tv', L:['Bank, dekentje, afstandsbediening','Jij mag kiezen']},
+ {id:'buiten', coat:'witrood', n:'Naar buiten', m:1, bg:'#E5F2DC', gif:'cat walk', L:['Jas aan, frisse lucht','Rondje om het blok?']},
+ {id:'bed', coat:'witzwart', n:'Kom naar bed', m:0, bg:'#E4E2F5', gif:'sleepy cat', L:['Lampje uit, ik kom eraan','Nog even tandenpoetsen']},
+ {id:'supplement', coat:'witzwart', n:'Supplementen', m:0, bg:'#DFF2EE', gif:'cat vitamins', ask:'opt', L:['Komt eraan, met een glas water']},
+ {id:'rust', coat:'rood', n:'Even rust', m:0, bg:'#E8F1E1', calm:true},
+ {id:'zelf', coat:'witrood', n:'Zelf invullen', m:1, bg:'#F5EFE6', own:true, gif:'cat love', ask:'req', L:['Wens is genoteerd']}
 ];
 /* ================================================= */
 
@@ -294,20 +293,28 @@ function load(){try{S=JSON.parse(localStorage.getItem('lief')||'{}')}catch{S={}}
 function save(){localStorage.setItem('lief',JSON.stringify(S))}
 const used=t=>S.used[t.id]||0, left=t=>t.m-used(t), out=t=>t.m&&left(t)<=0;
 
-// ---- ntfy ----
-async function publish(msg){
-  const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(Object.assign({topic:TOPIC},msg))});
-  if(!r.ok)throw new Error('ntfy '+r.status);
+// ---- versturen via het tussenstation ----
+// de sleutel staat alleen op haar telefoon, eenmalig ingevoerd of via een link met #k=
+const setKey=v=>{const k=(v.split('#k=').pop()||'').trim();if(!/^[\w-]{20,}$/.test(k))return false;localStorage.setItem('liefkey',k);return true};
+if(location.hash.startsWith('#k=')){setKey(location.hash);history.replaceState(null,'',location.pathname)}
+function pair(){
+  sh.innerHTML=`<h2>Koppel deze telefoon</h2><label for="tx">Plak de code die je van ${NAME} hebt gekregen. Dit hoeft maar één keer.</label><input id="tx" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="err" id="er"></div><button class="go" id="go" style="width:100%">Koppelen</button>`;
+  sh.classList.add('on');
+  $('go').onclick=()=>{if(!setKey($('tx').value))return void($('er').textContent='Deze code klopt niet');sh.classList.remove('on');toast('Gekoppeld')};
 }
-const replyAction=()=>[{action:'http',label:'Komt eraan!',url:`https://ntfy.sh/${REPLY}`,method:'POST',body:`${NAME} komt eraan`,clear:true}];
+async function api(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{authorization:'Bearer '+(localStorage.getItem('liefkey')||'')}});
+  if(r.status===401)pair();
+  if(!r.ok)throw new Error('tussenstation '+r.status);
+  return r.json();
+}
+const publish=msg=>api('/send',{method:'POST',body:JSON.stringify(msg)});
 let pollTimer=null;
 function listenForReply(since,onReply){
   clearInterval(pollTimer);let n=0;
   pollTimer=setInterval(async()=>{
     if(++n>60||ov.style.display==='none'){clearInterval(pollTimer);return} // max 3 min, stops when the card closes
-    try{const txt=await (await fetch(`https://ntfy.sh/${REPLY}/json?poll=1&since=${since}`)).text();
-      const last=txt.trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)).filter(m=>m.event==='message').pop();
-      if(last){clearInterval(pollTimer);onReply(last.message)}}catch{}
+    try{const {text}=await api('/reply?since='+since);if(text){clearInterval(pollTimer);onReply(text)}}catch{}
   },3000);
 }
 
@@ -370,8 +377,7 @@ async function send(i,extra,force=false){
   if(!force){S.used[t.id]=used(t)+1;save();render()}
   const title=(t.ask==='choice'?`Kopje ${extra.toLowerCase()}`:t.own?extra:t.n+(extra?`: ${extra}`:''))+(force?' (echt nog nodig!)':'');
   const line=t.L[Math.floor(Math.random()*t.L.length)];
-  const since=Math.floor(Date.now()/1000)-1;
-  const sent=publish({title,message:line,tags:[t.tag],priority:4,actions:replyAction()});
+  const sent=publish({title,message:line,priority:4,reply:true});
   const rare=Math.random()<0.15,col=rare?RARE:CAP;ct.style.background=col;
   await show();
   await A(cp,[{transform:'translateY(-280px)'},{transform:'translateY(0)'}],{duration:500,easing:'cubic-bezier(.34,1.5,.64,1)'});
@@ -382,8 +388,8 @@ async function send(i,extra,force=false){
   await card(`<div class="ph" style="background:${t.bg}">${art(t,'act')}</div><div class="bd">${rare?'<span class="tag">Zeldzaam · met extra liefde</span>':''}<h2>${esc(title)}</h2><p>${esc(line)}</p>
     ${GIPHY_KEY?`<div class="gl" id="gl">Gifje erbij?</div><div class="gif" id="gf"></div><div class="gs"><input id="q" placeholder="Zoek een gifje" aria-label="Zoek een gifje" enterkeyhint="search" autocomplete="off"></div><div class="by">Powered by GIPHY</div>`:''}
     <div class="st" id="st">Versturen…</div></div>`);
-  try{await sent;status('','Verstuurd naar '+NAME);listenForReply(since,m=>status('ok',m))}
-  catch{if(!force){S.used[t.id]=Math.max(0,used(t)-1);save();render()}status('bad','Niet verstuurd. Heb je internet? Probeer het nog eens.')}
+  try{const {time}=await sent;status('','Verstuurd naar '+NAME);listenForReply(time,m=>status('ok',m))}
+  catch{if(!force){S.used[t.id]=Math.max(0,used(t)-1);save();render()}status('bad','Niet verstuurd. Probeer het nog eens, of app hem even.')}
   if(GIPHY_KEY)gifs(t,title);
 }
 
@@ -391,7 +397,7 @@ async function gifs(t,title){
   const box=$('gf');if(!box)return;
   const fill=list=>{box.innerHTML=list.map((x,k)=>`<button data-k="${k}" style="background-image:url(${x.thumb})" aria-label="${esc(x.title||'Gifje')}"></button>`).join('');
     box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
-      try{await publish({title:`Gifje bij: ${title}`,message:'💌',attach:list[+b.dataset.k].full,filename:'gifje.gif',priority:3});status('ok','Gifje ook verstuurd')}
+      try{await publish({title:`Gifje bij: ${title}`,message:'💌',attach:list[+b.dataset.k].full,priority:3});status('ok','Gifje ook verstuurd')}
       catch{status('bad','Gifje niet verstuurd, probeer opnieuw')}})};
   fill(await giphy(t.gif));
   $('q').onkeydown=async e=>{const v=e.target.value.trim();if(e.key==='Enter'&&v){e.target.blur();$('gl').textContent=`Resultaten voor "${v}"`;fill(await giphy(v))}};
@@ -400,15 +406,14 @@ async function gifs(t,title){
 async function calm(t){
   await show();cp.style.display='none';
   await card(`<div class="ph" style="background:${t.bg}">${art(t,'act')}</div><div class="bd"><h2>Neem je tijd</h2><p>${NAME} weet dat je even rust nodig hebt.</p><div class="st" id="st">Versturen…</div></div>`);
-  try{await publish({title:'Even rust nodig',message:'Ze heeft even rust nodig. Geen verzoek, wel goed om te weten.',tags:[t.tag],priority:3});status('','Verstuurd')}
+  try{await publish({title:'Even rust nodig',message:'Ze heeft even rust nodig. Geen verzoek, wel goed om te weten.',priority:3});status('','Verstuurd')}
   catch{status('bad','Niet verstuurd. Probeer het nog eens.')}
 }
 
 $('hp').onclick=async()=>{
   await show();cp.style.display='none';
-  const since=Math.floor(Date.now()/1000)-1;
   await card(`<div class="bd"><h2>${NAME} wordt gewaarschuwd</h2><p>Dringende melding.</p><div class="st" id="st">Versturen…</div></div>`);
-  try{await publish({title:'Ik heb nu je hulp nodig, help!',message:'Dringend: ze heeft je nu nodig.',tags:['rotating_light'],priority:5,actions:replyAction()});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(since,m=>status('ok',m))}
+  try{const {time}=await publish({title:'Ik heb nu je hulp nodig, help!',message:'Dringend: ze heeft je nu nodig.',priority:5,reply:true});status('','Verstuurd. Hij komt zo snel mogelijk.');listenForReply(time,m=>status('ok',m))}
   catch{status('bad','Niet verstuurd! Bel hem even.')}
 };
 
@@ -417,8 +422,8 @@ $('jk').onclick=async()=>{
   S.used={};S.joker=true;save();
   $('jk').classList.add('charge');if(!rm)await new Promise(r=>setTimeout(r,900));$('jk').classList.remove('charge');render();pop();
   toast(`Alles staat weer vol. ${NAME} weet dat het een zware dag is.`);
-  try{await publish({title:'Zware dag refresh',message:'Ze heeft alles weer aangevuld. Het is een zware dag, extra lief zijn vandaag.',tags:['sparkling_heart'],priority:4})}
-  catch{toast(`Aangevuld, maar ${NAME} kreeg geen seintje (geen internet?)`)}
+  try{await publish({title:'Zware dag refresh',message:'Ze heeft alles weer aangevuld. Het is een zware dag, extra lief zijn vandaag.',priority:4})}
+  catch{toast(`Aangevuld, maar ${NAME} kreeg geen seintje`)}
 };
 
 ov.onclick=e=>{if(e.target===ov||e.target===cp)close()};
@@ -459,7 +464,7 @@ function roll(delay){
     {duration:3500+Math.random()*1500,delay,easing:'ease-in-out',fill:'both'}).finished.then(()=>b.remove());
 }
 function balls(){setTimeout(()=>{if(!document.hidden){roll(0);if(Math.random()<.2)roll(600+Math.random()*900)}balls()},10000+Math.random()*20000)}
-load();render();preload().then(()=>{pop();if(!rm)balls()});
+load();render();preload().then(()=>{pop();if(!rm)balls();if(!localStorage.getItem('liefkey'))pair()});
 </script>
 </body>
 </html>
